@@ -62,9 +62,21 @@ def infer_ratio_and_ccl(ced: pd.DataFrame, us_last: pd.Series) -> pd.DataFrame:
     snap = est.round()
     ok = (snap >= 1) & ((est / snap - 1).abs() < 0.04)
     df["ratio"] = snap.where(ok)
+    df["ratio_fuente"] = np.where(ok, "cable", None)
+    med = (df["c_ARS"] * df["ratio"] / df["us_px"]).median()
+    # segunda pasada: sin especie cable, se estima con el precio en pesos y el CCL mediano
+    est2 = df["us_px"] * med / df["c_ARS"]
+    snap2 = est2.round()
+    ok2 = df["ratio"].isna() & (snap2 >= 1) & ((est2 / snap2 - 1).abs() < 0.06)
+    df.loc[ok2, "ratio"] = snap2[ok2]
+    df.loc[ok2, "ratio_fuente"] = "pesos+CCL"
     df["ccl_implicito"] = df["c_ARS"] * df["ratio"] / df["us_px"]
     med = df.loc[df["liquido"], "ccl_implicito"].median()
-    df["ccl_desvio_vs_mediana"] = df["ccl_implicito"] / med - 1
+    dev = df["ccl_implicito"] / med - 1
+    # un desvío > 25% casi siempre es un ratio mal inferido (split, cambio de ratio), no
+    # una oportunidad: se marca para revisión y no entra en el ranking
+    df["ratio_revisar"] = dev.abs() > 0.25
+    df["ccl_desvio_vs_mediana"] = dev.where(~df["ratio_revisar"])
     return df
 
 

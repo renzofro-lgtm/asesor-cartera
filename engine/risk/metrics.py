@@ -69,8 +69,12 @@ def garch_forecast(daily_ret: pd.Series, periods_per_year: int = 252,
         out[f"vol_pronostico_{h}d_anual"] = float(np.sqrt(f[:h].mean() * periods_per_year) / 100)
     p = res.params
     out["persistencia"] = float(p["alpha[1]"] + p["beta[1]"] + 0.5 * p["gamma[1]"])
-    out["vol_largo_plazo_anual"] = float(np.sqrt(p["omega"] / max(1e-6, 1 - out["persistencia"])
-                                                 * periods_per_year) / 100)
+    if out["persistencia"] < 0.995:
+        out["vol_largo_plazo_anual"] = float(np.sqrt(p["omega"] / (1 - out["persistencia"])
+                                                     * periods_per_year) / 100)
+    else:   # IGARCH: los shocks no se disipan; no existe una vol de largo plazo estable
+        out["vol_largo_plazo_anual"] = None
+        out["nota"] = "Persistencia ≈ 1: los shocks de volatilidad no se disipan (IGARCH)."
     out["grados_libertad_t"] = float(p["nu"])
     return out
 

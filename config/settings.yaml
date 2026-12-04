@@ -24,7 +24,7 @@ universo:
   cripto_excluir: [USDC, FDUSD, TUSD, USDP, DAI, EUR, BUSD, USD1, XUSD, RLUSD, PYUSD]
 
 regimenes:
-  estados_candidatos: [2, 3, 4, 5]  # se elige por BIC
+  estados_candidatos: [2, 3, 4]     # se elige por BIC; máx. 4 para que sean interpretables y estables
   inicializaciones: 12
   frecuencia: W-FRI
   reentrenar_cada_semanas: 13

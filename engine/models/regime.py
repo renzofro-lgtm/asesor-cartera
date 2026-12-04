@@ -127,15 +127,15 @@ class RegimeModel:
         n = min(bic, key=bic.get)
         m, ll = best_by_n[n]
 
-        # ordenar estados de peor a mejor según retorno medio del activo (o feature 0)
-        states = m.predict(X)
-        ref = (asset_ret.reindex(F.index).values if asset_ret is not None else X[:, 0])
-        vol_ref = np.array([np.nanstd(ref[states == k]) for k in range(n)])
-        mean_ref = np.array([np.nanmean(ref[states == k]) for k in range(n)])
-        order = np.argsort(mean_ref)
+        # Nombres y orden a partir de las características de cada estado (retorno y
+        # volatilidad contemporáneos, estandarizados), no de lo que pasó después.
+        cols = list(F.columns)
+        rz = m.means_[:, cols.index("ret_4s")] if "ret_4s" in cols else m.means_[:, 0]
+        vz = m.means_[:, cols.index("vol_4s")] if "vol_4s" in cols else np.zeros(n)
+        order = np.argsort(rz - vz)                      # de peor a mejor
         A = m.transmat_[np.ix_(order, order)]
         self.fit_ = RegimeFit(
-            n_states=n, names=_name_states(mean_ref[order], vol_ref[order]),
+            n_states=n, names=_name_states(rz[order], vz[order]),
             transmat=A, means=m.means_[order], covars=m.covars_[order],
             startprob=m.startprob_[order], mu_x=mu, sd_x=sd, features=list(F.columns),
             bic_by_n={int(k): float(v) for k, v in bic.items()}, loglik=float(ll))
@@ -186,29 +186,27 @@ class RegimeModel:
         }
 
 
-def _name_states(mean_r: np.ndarray, vol_r: np.ndarray) -> list[str]:
-    """Nombres legibles a partir del retorno medio y la volatilidad de cada estado (ordenados)."""
-    n = len(mean_r)
-    vmed = np.median(vol_r)
-    scale = np.nanmean(vol_r)
+def _name_states(rz: np.ndarray, vz: np.ndarray) -> list[str]:
+    """rz, vz: retorno de 4 semanas y volatilidad medios del estado, en desvíos estándar."""
     names = []
-    for k in range(n):
-        if abs(mean_r[k]) < 0.1 * scale:
-            names.append("Lateral volátil" if vol_r[k] >= vmed else "Lateral")
-        elif k == 0 and mean_r[k] < 0 and vol_r[k] >= vmed:
-            names.append("Crisis / bajista volátil")
-        elif mean_r[k] < 0:
-            names.append("Corrección" if vol_r[k] >= vmed else "Bajista calmo")
-        elif vol_r[k] >= vmed:
-            names.append("Alcista volátil")
+    for r, v in zip(rz, vz):
+        if v > 1.0 and r < -0.5:
+            nm = "Crisis"
+        elif r < -0.3:
+            nm = "Corrección" if v > 0 else "Debilidad calma"
+        elif v > 0.5:
+            nm = "Alcista volátil" if r > 0.3 else "Volátil sin tendencia"
+        elif r > 0.3:
+            nm = "Alcista calmo" if v < 0 else "Alcista"
         else:
-            names.append("Alcista calmo")
-    # desambiguar repetidos
-    seen = {}
-    for i, nm in enumerate(names):
-        seen[nm] = seen.get(nm, 0) + 1
-        if names.count(nm) > 1:
-            names[i] = f"{nm} {seen[nm]}"
+            nm = "Lateral"
+        names.append(nm)
+    for nm in set(names):                       # desambiguar por volatilidad
+        idx = [i for i, x in enumerate(names) if x == nm]
+        if len(idx) > 1:
+            for rank, i in enumerate(sorted(idx, key=lambda i: vz[i])):
+                names[i] = f"{nm} ({'menor' if rank == 0 else 'mayor'} vol)" if len(idx) == 2 \
+                    else f"{nm} {rank + 1}"
     return names
 
 

@@ -20,7 +20,8 @@ import numpy as np
 import pandas as pd
 
 from ..models.regime import RegimeModel, conditional_stats
-from ..portfolio.optimize import apply_band, mean_variance_costs
+from ..portfolio.allocate import bl_regime_target, regime_mixture
+from ..portfolio.optimize import apply_band
 from ..risk.metrics import performance
 
 
@@ -30,9 +31,11 @@ def _turnover_cost(w_new, w_old, costs):
 
 def regime_strategy(weekly_ret: pd.DataFrame, features: pd.DataFrame, costs: np.ndarray,
                     caps: np.ndarray, *, min_train: int = 260, refit: int = 13,
-                    band: float = 0.05, risk_aversion: float = 4.0,
+                    band: float = 0.05, risk_aversion: float = 2.5,
                     max_vol: float | None = 0.16, n_candidates=(2, 3, 4), n_inits: int = 4,
-                    min_history: int = 104, seed: int = 0) -> dict:
+                    min_history: int = 104, seed: int = 0,
+                    prior: np.ndarray | None = None) -> dict:
+    """prior: cartera de referencia de Black-Litterman (por defecto, 100% primer activo)."""
     idx = features.index.intersection(weekly_ret.index)
     F, R = features.loc[idx], weekly_ret.loc[idx]
     N = R.shape[1]
@@ -51,18 +54,13 @@ def regime_strategy(weekly_ret: pd.DataFrame, features: pd.DataFrame, costs: np.
             avail = (R.iloc[:t + 1].notna().sum() >= min_history).values
         p_t = model.filter(F.iloc[:t + 1]).iloc[-1].values
         p1 = p_t @ model.fit_.transmat
-        mu = np.zeros(N)
-        second = np.zeros((N, N))
-        for k, name in enumerate(model.fit_.names):
-            if name not in stats:
-                continue
-            m_k, c_k = stats[name]["_mu"], stats[name]["_cov"]
-            mu += p1[k] * m_k
-            second += p1[k] * (c_k + np.outer(m_k, m_k))
-        cov = (second - np.outer(mu, mu)) * 52
+        mu, cov, n_eff = regime_mixture(p1, stats, model.fit_.names, N)
         ub = np.where(avail, caps, 0.0)
-        target = mean_variance_costs(mu * 52, cov + np.eye(N) * 1e-6, w, costs,
-                                     risk_aversion=risk_aversion, ub=ub, max_vol=max_vol)
+        w_prior = prior if prior is not None else np.eye(N)[0]
+        w_prior = np.where(avail, w_prior, 0.0)
+        w_prior = w_prior / w_prior.sum()
+        target = bl_regime_target(mu, cov, n_eff, w_prior, w, costs, ub,
+                                  delta=risk_aversion, max_vol=max_vol)["w"]
         new_w = apply_band(target, w, band, caps=ub)
         cost = _turnover_cost(new_w, w, costs)
         r_next = R.iloc[t + 1].fillna(0).values

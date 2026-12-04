@@ -22,10 +22,11 @@ import yaml
 
 from . import signals
 from .backtest import walkforward as wf
-from .data import fetch, universe
+from .data import fetch, quality, universe
 from .models.regime import (RegimeModel, conditional_stats, crypto_features,
                             empirical_markov, market_features)
 from .portfolio import optimize as opt
+from .portfolio.allocate import bl_regime_target, regime_mixture
 from .risk import metrics, montecarlo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +102,9 @@ def run(weekly: bool = False):
         except Exception:
             pass
         px["BTC"] = btc.reindex(px.index.union(btc.index)).ffill().reindex(px.index)
+        ctx["calidad_antes"] = quality.check_prices(px)
+        px = quality.clean_jumps(px)
+        ctx["calidad_despues"] = quality.check_prices(px)
         ctx["px"], ctx["btc"] = px, btc
         ctx["macro"] = fetch.fred()
         wk = px.resample("W-FRI").last()
@@ -185,7 +189,7 @@ def run(weekly: bool = False):
                 "byma", "us_ticker", "c_ARS", "c_USD_MEP", "c_USD_CABLE", "volumen_ars",
                 "spread_rel", "ratio", "ccl_implicito", "ccl_desvio_vs_mediana", "ret_1m",
                 "ret_3m", "ret_12m", "mom_12_1", "vs_ma200", "rsi14", "vol_3m",
-                "dist_max_52s", "puntaje_tendencia", "ranking_momentum"] if c in ced2]]
+                "dist_max_52s", "puntaje_tendencia", "ranking_momentum", "dato_sospechoso", "ratio_fuente", "ratio_revisar"] if c in ced2]]
         cr = universe.crypto(S)
         out["cripto_total"] = int(len(cr))
         out["cripto"] = cr[cr["liquido"]].head(60)
@@ -268,6 +272,8 @@ def run(weekly: bool = False):
     fetch.write_log(OUT / "fuentes.json")
     _write("meta", {"estado": status, "generado": pd.Timestamp.now('UTC').isoformat(),
                     "corrida": "semanal" if weekly else "diaria",
+                    "calidad_datos": {"antes_de_limpiar": ctx.get("calidad_antes"),
+                                      "despues": ctx.get("calidad_despues")},
                     "ultimo_dato_mercado": str(px.index[-1].date())})
 
 
@@ -284,42 +290,45 @@ def _asset_costs(names, S):
 
 
 def propose(ctx, w_now: dict, S) -> dict:
-    """Cartera objetivo para la próxima semana, condicional al régimen pronosticado,
-    con costos y con el límite de caída (vía volatilidad máxima)."""
+    """Cartera objetivo para la próxima semana: Black-Litterman partiendo de tu cartera
+    actual, con opiniones condicionales al régimen pronosticado, costos y límite de caída."""
     m, pr, cs = ctx["mkt_model"], ctx["mkt_probs"], ctx["mkt_cs"]
     names = [a for a in ALLOC_ASSETS if a in ctx["wret"]]
     N = len(names)
     p1 = pr.iloc[-1].values @ m.fit_.transmat
-    mu = np.zeros(N)
-    second = np.zeros((N, N))
-    for k, nm in enumerate(m.fit_.names):
-        if nm not in cs:
-            continue
-        mk, ck = cs[nm]["_mu"], cs[nm]["_cov"]
-        mu += p1[k] * mk
-        second += p1[k] * (ck + np.outer(mk, mk))
-    cov = (second - np.outer(mu, mu)) * 52 + np.eye(N) * 1e-6
+    mu, cov, n_eff = regime_mixture(p1, cs, m.fit_.names, N)
     w0 = np.array([w_now.get(a, 0.0) for a in names])
+    w_prior = w0 if w0.sum() > 0 else np.eye(N)[names.index("SPY")]
     costs = _asset_costs(names, S)
-    caps = np.array([0.25 if a == "BTC" else 1.0 for a in names])
-    # vol máxima tal que una caída de 2.5 desvíos anuales no supere el límite
-    max_vol = S["perfil"]["caida_maxima_tolerada"] / 2.5
-    target = opt.mean_variance_costs(mu * 52, cov, w0, costs, risk_aversion=4.0,
-                                     ub=caps, max_vol=max_vol)
+    caps = _caps(names)
+    max_vol = S["perfil"]["caida_maxima_tolerada"] / 1.75
+    res = bl_regime_target(mu, cov, n_eff, w_prior, w0, costs, caps, max_vol=max_vol)
+    target = res["w"]
     final = opt.apply_band(target, w0, S["rebalanceo"]["banda_absoluta"], caps)
     hrp_w = opt.hrp(pd.DataFrame(cov, index=names, columns=names))
     return {
         "activos": names, "actual": w0.round(4).tolist(), "objetivo": target.round(4).tolist(),
         "recomendado_tras_banda": final.round(4).tolist(),
         "hrp_referencia": hrp_w.round(4).tolist(),
-        "retorno_esperado_anual": float(final @ mu * 52),
+        "opiniones_regimen_retorno_anual": res["mu_reg"].round(4).tolist(),
+        "estadistico_t": res["t"].round(2).tolist(),
+        "confianza_opinion": res["conf"].round(3).tolist(),
+        "retorno_posterior_anual": res["mu_post"].round(4).tolist(),
+        "muestra_efectiva_semanas": round(float(n_eff), 1),
+        "retorno_esperado_anual": float(final @ res["mu_post"]),
         "vol_esperada_anual": float(np.sqrt(final @ cov @ final)),
         "vol_maxima_permitida": max_vol,
         "probabilidades_regimen_proxima_semana": dict(zip(m.fit_.names, p1.round(4))),
         "costo_estimado_rebalanceo": float(np.abs(final - w0) @ costs),
-        "nota": "Universo de optimización reducido a activos con historia larga; "
-                "el universo completo operable se analiza en 'universo'.",
+        "metodo": "Black-Litterman: prior = cartera actual; opiniones = retorno esperado por "
+                  "régimen con confianza según estadístico t; media-varianza con costos, "
+                  "topes y volatilidad máxima.",
     }
+
+
+def _caps(names):
+    return np.array([0.25 if a == "BTC" else 1.0 if a in ("SPY", "BIL") else 0.40
+                     for a in names])
 
 
 def backtest(px, macro, wret, S) -> dict:
@@ -328,14 +337,15 @@ def backtest(px, macro, wret, S) -> dict:
     R = R.loc[R["SPY"].first_valid_index():]
     F = market_features(px, macro)
     costs = _asset_costs(names, S)
-    caps = np.array([0.25 if a == "BTC" else 1.0 for a in names])
+    caps = _caps(names)
     # el backtest arranca antes para tener 5 años de entrenamiento
     Rf = wret[names].loc[F.index[0]:]
     res = wf.regime_strategy(Rf, F, costs, caps,
                              min_train=S["backtest"]["ventana_entrenamiento_min_semanas"],
                              refit=S["regimenes"]["reentrenar_cada_semanas"],
                              band=S["rebalanceo"]["banda_absoluta"],
-                             max_vol=S["perfil"]["caida_maxima_tolerada"] / 2.5)
+                             max_vol=S["perfil"]["caida_maxima_tolerada"] / 1.75,
+                             prior=np.eye(len(names))[names.index("SPY")])
     c = S["costos"]
     cost_ced = c["bullmarket_cedear"] + c["spread_cedear_estimado"]
     rf = macro["DFF"].resample("W-FRI").last().ffill() / 100 / 52 if "DFF" in macro else None
@@ -349,13 +359,17 @@ def backtest(px, macro, wret, S) -> dict:
     }
     cmp = wf.compare(strategies, rf)
     w = res["weights"]
+    yr = (1 + wret[names].fillna(0)).groupby(wret.index.year).prod() - 1
+    cmp["retorno_anual_por_activo"] = {a: {int(k): round(float(v), 4) for k, v in yr[a].items()}
+                                       for a in names}
+    cmp["inicio_datos_por_activo"] = {a: str(wret[a].first_valid_index().date()) for a in names}
     return {**cmp, "pesos_estrategia_regimenes": {
         "fechas": [str(d.date()) for d in w.index], "activos": list(w.columns),
         "pesos": w.round(4).values.tolist()},
         "regimen_en_cada_decision": res["regime"].tolist(),
         "rotacion_anual_promedio": float(w.diff().abs().sum(axis=1).mean() * 52 / 2),
         "supuestos": {"costos": c, "banda": S["rebalanceo"]["banda_absoluta"],
-                      "tope_btc": 0.25,
+                      "topes": dict(zip(names, _caps(names).tolist())),
                       "entrenamiento_inicial_semanas": S["backtest"]["ventana_entrenamiento_min_semanas"],
                       "reentrenamiento_semanas": S["regimenes"]["reentrenar_cada_semanas"]}}
 

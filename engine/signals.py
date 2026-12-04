@@ -43,8 +43,10 @@ def technical_table(px: pd.DataFrame, periods: int = 252) -> pd.DataFrame:
             "dist_max_52s": float(last / hi - 1),
             "mom_ajustado_vol": float(mom_12_1 / vol63) if vol63 > 0 else None,
             "puntaje_tendencia": float(score),
+            "dato_sospechoso": bool((r.iloc[-300:].abs() > 0.4).any()),
         })
     df = pd.DataFrame(rows)
     if not df.empty:
-        df["ranking_momentum"] = df["mom_ajustado_vol"].rank(ascending=False).astype(int)
-    return df.sort_values("ranking_momentum") if not df.empty else df
+        ok = ~df["dato_sospechoso"]
+        df["ranking_momentum"] = df.loc[ok, "mom_ajustado_vol"].rank(ascending=False)
+    return df.sort_values("ranking_momentum", na_position="last") if not df.empty else df
