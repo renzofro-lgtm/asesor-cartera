@@ -1,0 +1,40 @@
+# Parámetros del asesor. Todo número que condiciona una recomendación vive acá.
+
+perfil:
+  moneda: USD
+  benchmark: SPY                 # buy & hold contra el que se mide todo
+  caida_maxima_tolerada: 0.35    # límite duro: probabilidad de superarlo se monitorea siempre
+  prob_max_aceptable: 0.10       # alerta si P(caída > 35% en 12m) supera 10%
+  frecuencia_operativa: semanal  # nunca se recomiendan movimientos diarios
+
+costos:                          # por lado (compra o venta), en fracción
+  bullmarket_cedear: 0.0060      # comisión + derechos de mercado + IVA (estimado, ajustable)
+  bullmarket_bono: 0.0050
+  spread_cedear_estimado: 0.0030 # se reemplaza por el spread real (bid/ask) cuando hay dato
+  binance_spot: 0.0010
+  minimo_operacion_usd: 50
+
+rebalanceo:
+  banda_absoluta: 0.05           # solo se opera si un peso se desvía más de 5 pp del objetivo
+  ventaja_minima_vs_costo: 2.0   # la mejora esperada debe ser 2x el costo del trade
+
+universo:
+  cedear_volumen_min_ars: 5000000   # liquidez mínima diaria en BYMA para considerarlo
+  cripto_volumen_min_usd: 50000000  # volumen 24h mínimo en Binance
+  cripto_excluir: [USDC, FDUSD, TUSD, USDP, DAI, EUR, BUSD, USD1, XUSD, RLUSD, PYUSD]
+
+regimenes:
+  estados_candidatos: [2, 3, 4, 5]  # se elige por BIC
+  inicializaciones: 12
+  frecuencia: W-FRI
+  reentrenar_cada_semanas: 13
+
+montecarlo:
+  simulaciones: 20000
+  horizonte_semanas: 52
+  semilla: 7
+
+backtest:
+  inicio: "2008-01-01"
+  ventana_entrenamiento_min_semanas: 260   # 5 años antes de la primera decisión
+  tasa_libre_riesgo: FRED_DFF

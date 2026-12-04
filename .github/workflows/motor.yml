@@ -1,0 +1,49 @@
+name: Motor del asesor
+
+on:
+  schedule:
+    - cron: "40 21 * * 1-5"   # diario, 18:40 Argentina (después del cierre de EE. UU.)
+    - cron: "17 12 * * 6"     # sábado 09:17 Argentina: corrida semanal con backtest
+  workflow_dispatch:
+    inputs:
+      weekly:
+        description: "Correr también el backtest"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests/test_engine.py
+      - name: Pipeline
+        env:
+          PORTFOLIO_JSON: ${{ secrets.PORTFOLIO_JSON }}
+        run: |
+          if [ "${{ github.event.schedule }}" = "17 12 * * 6" ] || [ "${{ inputs.weekly }}" = "true" ]; then
+            python -m engine.pipeline --weekly
+          else
+            python -m engine.pipeline
+          fi
+      - name: Publicar datos
+        run: |
+          git config user.name "asesor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "datos $(date -u +%F)"
+          git push
