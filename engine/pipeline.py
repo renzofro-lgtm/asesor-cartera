@@ -35,7 +35,8 @@ OUT = ROOT / "docs" / "data"
 CORE_ETF = ["SPY", "QQQ", "IWM", "DIA", "EFA", "EEM", "EWZ", "GLD", "SLV", "IEF", "TLT",
             "HYG", "BIL", "XLK", "XLF", "XLE", "XLV", "XLI", "XLP", "XLY", "XLU", "XLB",
             "XLRE", "XLC", "SMH", "ARKK", "FXI", "IBIT"]
-ALLOC_ASSETS = ["SPY", "QQQ", "EEM", "GLD", "IEF", "TLT", "BTC", "BIL"]   # optimización y backtest
+ALLOC_ASSETS = ["SPY", "QQQ", "EEM", "GLD", "BTC", "BIL"]   # solo lo operable en Bull Market/Binance
+# (IEF/TLT no cotizan como CEDEAR; BIL representa la liquidez en dólares: caución o MEP)
 
 
 def _clean(o):
@@ -354,7 +355,7 @@ def backtest(px, macro, wret, S) -> dict:
         "Actual 85/15 SPY-BTC": wf.static_mix(wret, {"SPY": 0.855, "BTC": 0.145},
                                               {"SPY": cost_ced, "BTC": c["binance_spot"]}),
         "Tendencia 200d": wf.trend_200(px["SPY"], wret["SPY"], wret["BIL"], cost_ced),
-        "Momentum dual": wf.dual_momentum(wret, ["SPY", "EEM", "GLD"], "IEF", "BIL", cost_ced),
+        "Momentum dual": wf.dual_momentum(wret, ["SPY", "EEM", "GLD"], "BIL", "BIL", cost_ced),
         "Regímenes de Markov": res["ret"],
     }
     cmp = wf.compare(strategies, rf)

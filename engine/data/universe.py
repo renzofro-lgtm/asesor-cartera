@@ -22,7 +22,9 @@ def _split_species(symbols: pd.Series) -> pd.DataFrame:
     rows = []
     for sym in symbols:
         m = re.fullmatch(r"(.+?)([DC])", sym)
-        if m and m.group(1) in s:
+        # X+D / X+C son especies en dólares solo si existen X, XD y XC a la vez
+        # (evita confundir BBD = Banco Bradesco con "BB en dólares")
+        if m and m.group(1) in s and m.group(1) + "D" in s and m.group(1) + "C" in s:
             rows.append((sym, m.group(1), "USD_MEP" if m.group(2) == "D" else "USD_CABLE"))
         else:
             rows.append((sym, sym, "ARS"))

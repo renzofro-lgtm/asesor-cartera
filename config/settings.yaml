@@ -21,7 +21,7 @@ rebalanceo:
 universo:
   cedear_volumen_min_ars: 5000000   # liquidez mínima diaria en BYMA para considerarlo
   cripto_volumen_min_usd: 50000000  # volumen 24h mínimo en Binance
-  cripto_excluir: [USDC, FDUSD, TUSD, USDP, DAI, EUR, BUSD, USD1, XUSD, RLUSD, PYUSD]
+  cripto_excluir: [USDC, FDUSD, TUSD, USDP, DAI, EUR, BUSD, USD1, XUSD, RLUSD, PYUSD, RWUSD, USDE, USDS]
 
 regimenes:
   estados_candidatos: [2, 3, 4]     # se elige por BIC; máx. 4 para que sean interpretables y estables
