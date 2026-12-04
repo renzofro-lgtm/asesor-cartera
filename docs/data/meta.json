@@ -1,0 +1,15 @@
+{
+ "estado": {
+  "datos": "ok",
+  "regimen_mercado": "ok",
+  "regimen_btc": "ok",
+  "tecnico": "ok",
+  "universo": "ok",
+  "macro": "ok",
+  "cartera": "ok",
+  "backtest": "ok"
+ },
+ "generado": "2026-12-04T17:54:52.794422+00:00",
+ "corrida": "semanal",
+ "ultimo_dato_mercado": "2026-12-04"
+}

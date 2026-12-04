@@ -1,0 +1,187 @@
+{
+ "sources": {
+  "yfinance": "Yahoo Finance vía yfinance (precios ajustados por dividendos y splits)",
+  "fred": "FRED, Federal Reserve Bank of St. Louis",
+  "binance": "Binance, API pública de datos de mercado",
+  "data912": "data912.com, mercado argentino (BYMA) en vivo",
+  "dolarapi": "dolarapi.com",
+  "french": "Kenneth R. French Data Library"
+ },
+ "fetches": [
+  {
+   "source": "yfinance",
+   "what": "28 tickers",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:31.720364+00:00"
+  },
+  {
+   "source": "binance",
+   "what": "velas BTCUSDT",
+   "ok": true,
+   "detail": "3397 días",
+   "ts": "2026-12-04T17:50:35.177754+00:00"
+  },
+  {
+   "source": "yfinance",
+   "what": "1 tickers",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:35.834637+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "DGS10",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:36.226794+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "DGS2",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:36.448040+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "T10Y2Y",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:36.597969+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "T10Y3M",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:36.913808+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "BAMLH0A0HYM2",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:36.982879+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "BAMLC0A0CM",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:37.106553+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "DFF",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:37.305858+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "T10YIE",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:37.405251+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "DTWEXBGS",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:37.519678+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "VIXCLS",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:37.703331+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "NFCI",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:37.791665+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "ICSA",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:37.926089+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "UNRATE",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:38.026176+00:00"
+  },
+  {
+   "source": "fred",
+   "what": "CPIAUCSL",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:50:38.091598+00:00"
+  },
+  {
+   "source": "data912",
+   "what": "arg_cedears",
+   "ok": true,
+   "detail": "1060 especies",
+   "ts": "2026-12-04T17:50:59.877037+00:00"
+  },
+  {
+   "source": "yfinance",
+   "what": "278 tickers",
+   "ok": true,
+   "detail": "sin datos: ['ADGO', 'BA.C', 'BBAS3', 'BNG', 'DISN', 'KOFM', 'PETR3', 'XROX']",
+   "ts": "2026-12-04T17:51:13.423073+00:00"
+  },
+  {
+   "source": "binance",
+   "what": "universo USDT",
+   "ok": true,
+   "detail": "536 pares",
+   "ts": "2026-12-04T17:51:15.422239+00:00"
+  },
+  {
+   "source": "data912",
+   "what": "arg_bonds",
+   "ok": true,
+   "detail": "201 especies",
+   "ts": "2026-12-04T17:51:16.842272+00:00"
+  },
+  {
+   "source": "data912",
+   "what": "arg_notes",
+   "ok": true,
+   "detail": "18 especies",
+   "ts": "2026-12-04T17:51:17.070197+00:00"
+  },
+  {
+   "source": "data912",
+   "what": "arg_corp",
+   "ok": true,
+   "detail": "628 especies",
+   "ts": "2026-12-04T17:51:17.420327+00:00"
+  },
+  {
+   "source": "data912",
+   "what": "arg_stocks",
+   "ok": true,
+   "detail": "96 especies",
+   "ts": "2026-12-04T17:51:17.630640+00:00"
+  },
+  {
+   "source": "dolarapi",
+   "what": "cotizaciones",
+   "ok": true,
+   "detail": "",
+   "ts": "2026-12-04T17:51:17.788460+00:00"
+  }
+ ]
+}
