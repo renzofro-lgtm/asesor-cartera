@@ -108,10 +108,14 @@ def trend_200(daily_px: pd.Series, weekly_ret: pd.Series, cash_ret: pd.Series, c
 
 
 def dual_momentum(weekly_ret: pd.DataFrame, risky: list, safe: str, cash: str, cost: float,
-                  lookback: int = 52):
+                  lookback: int = 52, every: int = 4):
+    """Decide cada `every` semanas (mensual, como la versión original de Antonacci)."""
     mom = (1 + weekly_ret.fillna(0)).rolling(lookback).apply(np.prod, raw=True) - 1
     choice = []
     for t in range(len(weekly_ret)):
+        if t % every and choice:
+            choice.append(choice[-1])
+            continue
         row = mom.iloc[t]
         if row[risky].isna().all():
             choice.append(cash)

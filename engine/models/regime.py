@@ -132,10 +132,12 @@ class RegimeModel:
         cols = list(F.columns)
         rz = m.means_[:, cols.index("ret_4s")] if "ret_4s" in cols else m.means_[:, 0]
         vz = m.means_[:, cols.index("vol_4s")] if "vol_4s" in cols else np.zeros(n)
+        cz = m.means_[:, cols.index("curva")] if "curva" in cols else None
         order = np.argsort(rz - vz)                      # de peor a mejor
         A = m.transmat_[np.ix_(order, order)]
         self.fit_ = RegimeFit(
-            n_states=n, names=_name_states(rz[order], vz[order]),
+            n_states=n, names=_name_states(rz[order], vz[order],
+                                           cz[order] if cz is not None else None),
             transmat=A, means=m.means_[order], covars=m.covars_[order],
             startprob=m.startprob_[order], mu_x=mu, sd_x=sd, features=list(F.columns),
             bic_by_n={int(k): float(v) for k, v in bic.items()}, loglik=float(ll))
@@ -186,27 +188,34 @@ class RegimeModel:
         }
 
 
-def _name_states(rz: np.ndarray, vz: np.ndarray) -> list[str]:
-    """rz, vz: retorno de 4 semanas y volatilidad medios del estado, en desvíos estándar."""
+def _name_states(rz: np.ndarray, vz: np.ndarray, cz: np.ndarray | None = None) -> list[str]:
+    """Nombre por nivel de volatilidad (lo que más distingue regímenes) y tendencia.
+    rz, vz, cz: retorno 4s, volatilidad y pendiente de curva medios, en desvíos estándar."""
     names = []
     for r, v in zip(rz, vz):
-        if v > 1.0 and r < -0.5:
-            nm = "Crisis"
-        elif r < -0.3:
-            nm = "Corrección" if v > 0 else "Debilidad calma"
-        elif v > 0.5:
-            nm = "Alcista volátil" if r > 0.3 else "Volátil sin tendencia"
-        elif r > 0.3:
-            nm = "Alcista calmo" if v < 0 else "Alcista"
+        if v > 1.0:
+            nm = "Crisis" if r < -0.3 else "Estrés"
+        elif v > 0.25:
+            nm = "Volatilidad elevada"
+        elif v >= -0.5:
+            nm = "Normal"
         else:
-            nm = "Lateral"
+            nm = "Calma"
+        if nm not in ("Crisis",) and r > 0.3:
+            nm += " alcista"
+        elif nm not in ("Crisis",) and r < -0.3:
+            nm += " bajista"
         names.append(nm)
-    for nm in set(names):                       # desambiguar por volatilidad
+    for nm in set(names):                       # desambiguar: curva, luego volatilidad
         idx = [i for i, x in enumerate(names) if x == nm]
-        if len(idx) > 1:
+        if len(idx) < 2:
+            continue
+        if cz is not None and len(idx) == 2 and abs(cz[idx[0]] - cz[idx[1]]) > 0.5:
+            for i in idx:
+                names[i] = f"{nm}, curva {'invertida/plana' if cz[i] == min(cz[j] for j in idx) else 'positiva'}"
+        else:
             for rank, i in enumerate(sorted(idx, key=lambda i: vz[i])):
-                names[i] = f"{nm} ({'menor' if rank == 0 else 'mayor'} vol)" if len(idx) == 2 \
-                    else f"{nm} {rank + 1}"
+                names[i] = f"{nm} {rank + 1}"
     return names
 
 
