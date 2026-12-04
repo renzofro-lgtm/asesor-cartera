@@ -40,10 +40,12 @@ jobs:
           else
             python -m engine.pipeline
           fi
+      - name: Exportar tablas para el dashboard
+        run: python -m engine.export_dash
       - name: Publicar datos
         run: |
           git config user.name "asesor-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data
+          git add docs/data docs/dash
           git diff --cached --quiet || git commit -m "datos $(date -u +%F)"
           git push

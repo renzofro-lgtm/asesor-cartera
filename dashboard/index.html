@@ -1,0 +1,612 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ac { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.ac h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.ac h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-xs); }
+.ac h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.ac .lead { font-size: var(--cds-font-size-body); line-height: 1.5; margin: 0 0 var(--cds-gap-md); max-width: 70ch; }
+.ac .muted, .ac .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ac .note { margin: var(--cds-gap-xs) 0 0; line-height: 1.45; max-width: 75ch; }
+.ac .tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); margin: var(--cds-gap-md) 0; }
+.ac .tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg-muted); font: inherit; cursor: pointer; }
+.ac .tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
+.ac .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--cds-gap-md); }
+.ac .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.ac .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.ac .kpi-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ac .kpi { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; line-height: 1.15; overflow-wrap: anywhere; }
+.ac .kpi-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ac .good { color: var(--color-ok); } .ac .bad { color: var(--color-bad); } .ac .warn { color: var(--color-warn); }
+.ac .chart { position: relative; min-height: 260px; width: 100%; }
+.ac .chart.small { min-height: 200px; }
+.ac .chart svg { display: block; width: 100%; }
+.ac .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.ac .chart .axis path, .ac .chart .axis line { stroke: var(--cds-chart-axis); }
+.ac .chart .gridl line { stroke: var(--cds-chart-grid); }
+.ac .chart .gridl path { display: none; }
+.ac .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
+.ac .tw { overflow-x: auto; }
+.ac table.t { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.ac table.t th, .ac table.t td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.ac table.t th:first-child, .ac table.t td:first-child { text-align: left; }
+.ac table.t th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.ac table.t tr.cur td { font-weight: var(--cds-font-weight-medium); }
+.ac .seg { display: inline-flex; gap: var(--cds-gap-xs); margin-bottom: var(--cds-gap-sm); flex-wrap: wrap; }
+.ac .seg button { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg-muted); cursor: pointer; }
+.ac .seg button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); border-color: var(--color-fg-muted); }
+.ac .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.ac .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.ac .bar { display: inline-block; height: 8px; border-radius: 2px; vertical-align: middle; }
+.ac .failed { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+@media print { .ac .tabs { display: none; } .ac section[hidden] { display: block !important; } .ac section + section { break-before: page; } }
+</style>
+
+<div class="ac">
+  <h1 id="titulo">Asesor de cartera</h1>
+  <p class="lead" id="resumen-frase">El mercado está en régimen <b data-draw="reg-mkt" data-source="regimenes" data-field="estado" data-where="modelo=Mercado&amp;es_actual=true" class="dash-skeleton">—</b> (probabilidad <b data-draw="reg-mkt-p" data-source="regimenes" data-field="prob_hoy" data-where="modelo=Mercado&amp;es_actual=true" class="dash-skeleton">—</b>) y BTC en <b data-draw="reg-btc" data-source="regimenes" data-field="estado" data-where="modelo=BTC&amp;es_actual=true" class="dash-skeleton">—</b>. La probabilidad de que tu cartera caiga más de 35% en los próximos 12 meses es <b data-draw="p35" data-source="cartera_kpi" data-field="prob_caida_35" data-row="0" class="dash-skeleton">—</b>.</p>
+  <p class="muted" id="actualizacion">Datos al cierre del <span data-draw="fecha" data-source="estado" data-field="ultimo_dato_mercado" data-row="0">—</span> · <span data-draw="pesos-nota">—</span></p>
+
+  <div class="tabs" role="tablist" id="pestanas">
+    <button class="tab" role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
+    <button class="tab" role="tab" data-tab="regimenes" aria-selected="false">Regímenes</button>
+    <button class="tab" role="tab" data-tab="riesgo" aria-selected="false">Cartera y riesgo</button>
+    <button class="tab" role="tab" data-tab="backtest" aria-selected="false">Backtest</button>
+    <button class="tab" role="tab" data-tab="universo" aria-selected="false">Oportunidades</button>
+    <button class="tab" role="tab" data-tab="macro" aria-selected="false">Macro</button>
+  </div>
+
+  <!-- ===================== RESUMEN ===================== -->
+  <section id="resumen" data-section>
+    <div class="grid">
+      <div class="card" id="kpi-regimen-mercado">
+        <div class="kpi-label">Régimen de mercado</div>
+        <div class="kpi" data-draw="k-reg-mkt" data-source="regimenes" data-field="estado" data-where="modelo=Mercado&amp;es_actual=true">—</div>
+        <div class="kpi-sub">Seguir la próxima semana: <span data-draw="k-reg-mkt-1s" data-source="regimenes" data-field="prob_1s" data-where="modelo=Mercado&amp;es_actual=true">—</span> · duración típica <span data-draw="k-reg-mkt-dur" data-source="regimenes" data-field="duracion_semanas" data-where="modelo=Mercado&amp;es_actual=true">—</span> semanas</div>
+      </div>
+      <div class="card" id="kpi-regimen-btc">
+        <div class="kpi-label">Régimen de BTC</div>
+        <div class="kpi" data-draw="k-reg-btc" data-source="regimenes" data-field="estado" data-where="modelo=BTC&amp;es_actual=true">—</div>
+        <div class="kpi-sub">Vol. pronosticada a 3 meses: <span data-draw="k-btc-vol" data-source="cartera_kpi" data-field="vol_btc_garch_63d" data-row="0">—</span> anual</div>
+      </div>
+      <div class="card" id="kpi-prob-caida">
+        <div class="kpi-label">Prob. de caer más de 35% (12 meses)</div>
+        <div class="kpi" data-draw="k-p35" data-source="cartera_kpi" data-field="prob_caida_35" data-row="0">—</div>
+        <div class="kpi-sub">Tu límite de tolerancia. Alerta si supera 10%.</div>
+      </div>
+      <div class="card" id="kpi-caida-actual">
+        <div class="kpi-label">Caída desde el máximo</div>
+        <div class="kpi" data-draw="k-dd" data-source="cartera_kpi" data-field="caida_actual" data-row="0">—</div>
+        <div class="kpi-sub">Volatilidad anual de la cartera: <span data-draw="k-vol" data-source="cartera_kpi" data-field="vol_anual" data-row="0">—</span></div>
+      </div>
+      <div class="card" id="kpi-5a">
+        <div class="kpi-label">Rendimiento anual, últimos 5 años</div>
+        <div class="kpi" data-draw="k-cagr" data-source="cartera_kpi" data-field="cagr_5a" data-row="0">—</div>
+        <div class="kpi-sub">SPY solo: <span data-draw="k-spy-cagr" data-source="cartera_kpi" data-field="spy_cagr_5a" data-row="0">—</span> · caída máx. <span data-draw="k-mdd" data-source="cartera_kpi" data-field="max_caida_5a" data-row="0">—</span> vs <span data-draw="k-spy-mdd" data-source="cartera_kpi" data-field="spy_max_caida_5a" data-row="0">—</span></div>
+      </div>
+    </div>
+
+    <h2 id="propuesta-titulo">Propuesta para la semana</h2>
+    <p class="lead" id="propuesta-frase"><span data-draw="prop-frase">—</span> Costo estimado del rebalanceo: <b data-draw="prop-costo" data-source="cartera_kpi" data-field="costo_rebalanceo" data-row="0">—</b> del capital.</p>
+    <div class="card tw" id="propuesta-tabla">
+      <table class="t" data-source="propuesta" data-row-key="activo">
+        <thead><tr><th data-field="activo">Activo</th><th data-field="actual">Hoy</th><th data-field="recomendado">Propuesto</th><th data-field="cambio">Cambio</th><th data-field="opinion_regimen">Retorno en el régimen</th><th data-field="t">Estadístico t</th><th data-field="confianza">Confianza</th><th data-field="retorno_posterior">Retorno ajustado (BL)</th></tr></thead>
+        <tbody data-draw="prop-tabla"></tbody>
+      </table>
+      <p class="note">Cómo leerlo: el modelo parte de tu cartera actual y la mueve solo cuando el régimen aporta evidencia. "Retorno en el régimen" es lo que rindió cada activo, anualizado, en semanas con regímenes como el pronosticado. El estadístico t mide cuán sólida es esa cifra (≈2 o más es fuerte; menos de 1 es ruido). La confianza es el peso que recibe esa opinión. El retorno ajustado combina tu cartera con esas opiniones (Black-Litterman). Solo se propone operar si algún peso se mueve más de 5 puntos o un activo supera su tope.</p>
+    </div>
+  </section>
+
+  <!-- ===================== REGÍMENES ===================== -->
+  <section id="regimenes" data-section hidden>
+    <div class="seg" role="group" aria-label="Modelo" id="selector-modelo">
+      <button data-modelo="Mercado" aria-pressed="true">Mercado (S&amp;P 500)</button>
+      <button data-modelo="BTC" aria-pressed="false">Bitcoin</button>
+    </div>
+    <div class="grid2">
+      <div class="card" id="prob-regimen">
+        <h3>Probabilidad de cada régimen: hoy y pronóstico</h3>
+        <div class="tw">
+          <table class="t" data-source="regimenes" data-row-key="modelo,estado">
+            <thead><tr><th data-field="estado">Régimen</th><th data-field="prob_hoy">Hoy</th><th data-field="prob_1s">1 sem.</th><th data-field="prob_4s">4 sem.</th><th data-field="prob_13s">13 sem.</th><th data-field="duracion_semanas">Duración típica (sem.)</th></tr></thead>
+            <tbody data-draw="reg-tabla"></tbody>
+          </table>
+        </div>
+        <p class="note">Modelo oculto de Markov: el régimen no se ve, se infiere de varias variables a la vez (retorno y volatilidad de 4 semanas, estrés de crédito, VIX y curva de tasas para el mercado; retorno, volatilidad y distancia a la media de 50 semanas para BTC). Las probabilidades usan solo información hasta cada fecha.</p>
+      </div>
+      <div class="card" id="matriz-transicion">
+        <h3>Matriz de transición semanal</h3>
+        <div class="chart small" data-draw="heat-trans" data-source="transiciones"></div>
+        <p class="note">Fila: régimen de esta semana. Columna: régimen de la próxima. La diagonal es la probabilidad de quedarse.</p>
+      </div>
+    </div>
+    <div class="card" id="historia-regimen" style="margin-top: var(--cds-gap-md)">
+      <h3>Historia de regímenes y precio</h3>
+      <div class="chart" data-draw="hist-reg" data-source="regimen_historia regimenes"></div>
+      <div class="legend" data-draw="hist-legend" data-source="regimenes"></div>
+    </div>
+    <div class="card" id="markov-empirico" style="margin-top: var(--cds-gap-md)">
+      <h3>Cadena de Markov empírica: ¿qué pasó la semana siguiente?</h3>
+      <div class="chart small" data-draw="heat-emp" data-source="markov_empirico"></div>
+      <p class="note">Las semanas se clasifican en quintiles de retorno. Cada celda es la frecuencia histórica de la semana siguiente; entre paréntesis, los casos. La fila resaltada es la de esta semana. Es una lectura descriptiva y transparente; el modelo oculto de arriba es el que se usa para decidir.</p>
+    </div>
+  </section>
+
+  <!-- ===================== RIESGO ===================== -->
+  <section id="riesgo" data-section hidden>
+    <div class="grid">
+      <div class="card" id="kpi-mc"><div class="kpi-label">Retorno a 12 meses, escenario central</div><div class="kpi" data-draw="k-mc50" data-source="cartera_kpi" data-field="ret12_p50" data-row="0">—</div><div class="kpi-sub">90% de los escenarios entre <span data-draw="k-mc5" data-source="cartera_kpi" data-field="ret12_p5" data-row="0">—</span> y <span data-draw="k-mc95" data-source="cartera_kpi" data-field="ret12_p95" data-row="0">—</span></div></div>
+      <div class="card" id="kpi-perdida"><div class="kpi-label">Prob. de terminar el año perdiendo</div><div class="kpi" data-draw="k-pperd" data-source="cartera_kpi" data-field="prob_perdida_12m" data-row="0">—</div><div class="kpi-sub">Caída máxima típica en el año: <span data-draw="k-mdd50" data-source="cartera_kpi" data-field="caida12_p50" data-row="0">—</span></div></div>
+      <div class="card" id="kpi-var"><div class="kpi-label">Pérdida semanal en una semana mala (VaR 95%)</div><div class="kpi" data-draw="k-var" data-source="cartera_kpi" data-field="var95_semanal" data-row="0">—</div><div class="kpi-sub">Promedio del peor 5% (CVaR): <span data-draw="k-cvar" data-source="cartera_kpi" data-field="cvar95_semanal" data-row="0">—</span></div></div>
+    </div>
+    <div class="card" id="abanico" style="margin-top: var(--cds-gap-md)">
+      <h3>Monte Carlo con cambio de régimen: valor de USD 100 en 52 semanas</h3>
+      <div class="chart" data-draw="fan" data-source="montecarlo"></div>
+      <p class="note">Bandas: percentiles 5–95 (claro) y 25–75 (oscuro); línea: mediana. Cada escenario sigue un camino de regímenes según la matriz de transición y toma semanas reales de la historia de ese régimen, así conserva colas gordas y correlaciones.</p>
+    </div>
+    <div class="grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="card" id="contribucion-riesgo">
+        <h3>Quién aporta el riesgo</h3>
+        <div class="chart small" data-draw="riskbars" data-source="propuesta"></div>
+        <p class="note">Peso en dinero frente a aporte a la volatilidad total.</p>
+      </div>
+      <div class="card tw" id="estres">
+        <h3>Si se repitiera…</h3>
+        <table class="t" data-source="estres" data-row-key="escenario">
+          <thead><tr><th data-field="escenario">Episodio</th><th data-field="cartera">Tu cartera</th><th data-field="spy">SPY</th><th data-field="btc">BTC</th></tr></thead>
+          <tbody data-draw="estres-tabla"></tbody>
+        </table>
+        <p class="note">En 2008 BTC no existía: el resultado cubre solo la parte de SPY.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BACKTEST ===================== -->
+  <section id="backtest" data-section hidden>
+    <p class="lead" id="backtest-frase"><span data-draw="bt-frase">—</span></p>
+    <div class="card" id="curvas">
+      <h3>USD 1 invertido (escala logarítmica)</h3>
+      <div class="chart" data-draw="bt-chart" data-source="backtest_curvas backtest_resumen"></div>
+      <div class="legend" data-draw="bt-legend" data-source="backtest_resumen"></div>
+    </div>
+    <div class="card tw" id="backtest-tabla" style="margin-top: var(--cds-gap-md)">
+      <table class="t" data-source="backtest_resumen" data-row-key="estrategia">
+        <thead><tr><th data-field="estrategia">Estrategia</th><th data-field="cagr">Rend. anual</th><th data-field="vol">Volatilidad</th><th data-field="sharpe">Sharpe</th><th data-field="max_caida">Caída máx.</th><th data-field="calmar">Calmar</th><th data-field="final">USD 1 →</th></tr></thead>
+        <tbody data-draw="bt-tabla"></tbody>
+      </table>
+      <p class="note">Walk-forward: en cada fecha el modelo solo conoce el pasado, se reentrena cada 13 semanas y paga comisión más spread en cada cambio. La mezcla 85/15 incluye la suba histórica de BTC desde 2014, que no debería tomarse como expectativa. Sharpe: retorno extra sobre la tasa libre de riesgo por unidad de volatilidad. Calmar: retorno anual dividido por la peor caída.</p>
+    </div>
+  </section>
+
+  <!-- ===================== UNIVERSO ===================== -->
+  <section id="universo" data-section hidden>
+    <p class="lead" id="universo-frase">CEDEARs líquidos en BYMA con señales técnicas del subyacente y su dólar CCL implícito. Un CCL implícito por debajo de la mediana significa que ese CEDEAR está relativamente barato en pesos.</p>
+    <div class="seg" role="group" aria-label="Ordenar por" id="orden-cedears">
+      <button data-orden="momentum" aria-pressed="true">Mejor momentum ajustado por riesgo</button>
+      <button data-orden="ccl" aria-pressed="false">CCL implícito más barato</button>
+      <button data-orden="caida" aria-pressed="false">Más lejos de su máximo</button>
+    </div>
+    <div class="card tw" id="tabla-cedears">
+      <table class="t" data-source="cedears" data-row-key="byma">
+        <thead><tr><th data-field="byma">CEDEAR</th><th data-field="ret_1m">1 mes</th><th data-field="ret_12m">12 meses</th><th data-field="mom_12_1">Momentum 12-1</th><th data-field="vs_ma200">vs media 200d</th><th data-field="rsi14">RSI</th><th data-field="vol_3m">Vol. 3m</th><th data-field="dist_max_52s">Desde máx.</th><th data-field="ccl_desvio_vs_mediana">CCL vs mediana</th><th data-field="spread_rel">Spread</th></tr></thead>
+        <tbody data-draw="ced-tabla"></tbody>
+      </table>
+      <p class="note">Se muestran 30. Momentum 12-1: retorno de los últimos 12 meses excluyendo el último. Se excluyen del ranking los datos sospechosos y los ratios que no se pudieron verificar. Esto es un filtro para investigar, no una recomendación de compra.</p>
+    </div>
+    <h2 id="cripto-titulo">Cripto en Binance (volumen diario mayor a USD 50 M)</h2>
+    <div class="card tw" id="tabla-cripto">
+      <table class="t" data-source="cripto" data-row-key="par">
+        <thead><tr><th data-field="activo">Activo</th><th data-field="precio">Precio USD</th><th data-field="cambio_24h">24 h</th><th data-field="volumen_24h_usd">Volumen 24 h</th></tr></thead>
+        <tbody data-draw="cripto-tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== MACRO ===================== -->
+  <section id="macro" data-section hidden>
+    <div class="card tw" id="tabla-macro">
+      <table class="t" data-source="macro" data-row-key="serie">
+        <thead><tr><th data-field="nombre">Indicador</th><th data-field="valor">Valor</th><th data-field="cambio_1m">Cambio 1 mes</th><th data-field="cambio_12m">Cambio 12 meses</th><th data-field="percentil_10a">Percentil 10 años</th><th data-field="fecha">Fecha</th></tr></thead>
+        <tbody data-draw="macro-tabla"></tbody>
+      </table>
+      <p class="note">Fuente: FRED (Reserva Federal de St. Louis). El percentil compara el valor de hoy con los últimos 10 años: 90% significa que estuvo más alto solo el 10% del tiempo.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+window.AC = {
+  modelo: 'Mercado',
+  orden: 'momentum',
+  pct: (v, d = 1) => v == null || isNaN(v) ? '—' : (v * 100).toFixed(d).replace('.', ',') + '%',
+  pp: (v, d = 1) => v == null || isNaN(v) ? '—' : ((v > 0 ? '+' : '') + (v * 100).toFixed(d)).replace('.', ',') + ' pp',
+  sgn: (v, d = 1) => v == null || isNaN(v) ? '—' : ((v > 0 ? '+' : '') + (v * 100).toFixed(d)).replace('.', ',') + '%',
+  num: (v, d = 2) => v == null || isNaN(v) ? '—' : (+v).toFixed(d).replace('.', ','),
+  big: (v) => v == null || isNaN(v) ? '—' : d3.format('.3~s')(v).replace('G', 'B').replace('.', ','),
+  cur: (modelo) => {
+    const g = dash.data('regimenes');
+    return g.status === 'ok' ? g.data.find((r) => r.modelo === modelo && (r.es_actual === true || r.es_actual === 'true')) : null;
+  },
+  ok: (...ids) => ids.every((i) => dash.data(i).status === 'ok'),
+  fail: (...ids) => ids.some((i) => dash.data(i).status === 'error'),
+  regColors: (n) => {
+    // peor -> mejor: crítico, advertencia, neutros, ok
+    const base = ['var(--cds-chart-status-critical)', 'var(--color-warn)', 'var(--cds-chart-muted)', 'var(--color-ok)'];
+    if (n === 2) return [base[0], base[3]];
+    if (n === 3) return [base[0], base[2], base[3]];
+    return Array.from({length: n}, (_, i) => i < 4 ? base[i] : dash.colors[i % dash.colors.length]);
+  },
+  setText: (el, txt, cls) => { el.textContent = txt; el.classList.remove('dash-skeleton', 'good', 'bad', 'warn'); if (cls) el.classList.add(cls); },
+  tip: (host) => {
+    let t = host.querySelector(':scope > .tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; host.appendChild(t); }
+    return {
+      show(lines, x, y) {
+        t.replaceChildren(...lines.map((l) => { const d = document.createElement('div'); d.textContent = l; return d; }));
+        t.hidden = false;
+        const w = host.clientWidth, tw = t.offsetWidth;
+        t.style.left = Math.max(0, Math.min(w - tw, x + 12)) + 'px';
+        t.style.top = Math.max(0, y - 10) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  },
+  table: (tbody, rows, cols, key, curFn) => {
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = Array.isArray(key) ? key.map((k) => encodeURIComponent(r[k])).join(',') : r[key];
+      if (curFn && curFn(r)) tr.className = 'cur';
+      cols.forEach(([f, fmt, clsFn]) => {
+        const td = document.createElement('td');
+        td.textContent = fmt ? fmt(r[f], r) : (r[f] ?? '—');
+        if (clsFn) { const c = clsFn(r[f], r); if (c) td.className = c; }
+        tr.appendChild(td);
+      });
+      return tr;
+    }));
+  }
+};
+</script>
+
+<script>
+// pestañas y selectores: solo escuchan y cambian atributos
+const tabs = Array.from(document.querySelectorAll('.ac .tab'));
+const sections = Array.from(document.querySelectorAll('.ac [data-section]'));
+function openTab(name) {
+  tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  sections.forEach((s) => { s.hidden = s.id !== name; });
+  dash.setLink(name);
+}
+tabs.forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
+const h = (location.hash || '').slice(1);
+if (h && sections.some((s) => s.id === h)) openTab(h);
+document.querySelectorAll('.ac [data-modelo]').forEach((b) => b.addEventListener('click', () => {
+  AC.modelo = b.dataset.modelo;
+  document.querySelectorAll('.ac [data-modelo]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  ['reg-tabla', 'heat-trans', 'hist-reg', 'hist-legend', 'heat-emp'].forEach((n) => dash.draw(n));
+}));
+document.querySelectorAll('.ac [data-orden]').forEach((b) => b.addEventListener('click', () => {
+  AC.orden = b.dataset.orden;
+  document.querySelectorAll('.ac [data-orden]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  dash.draw('ced-tabla');
+}));
+window.addEventListener('beforeprint', () => sections.forEach((s) => { s.hidden = false; }));
+window.addEventListener('afterprint', () => openTab((tabs.find((b) => b.getAttribute('aria-selected') === 'true') || tabs[0]).dataset.tab));
+</script>
+
+<script>
+// ---------- textos y KPIs
+const kp = (name, field, fmt, clsFn) => dash.draw(name, (el) => {
+  const g = dash.data('cartera_kpi');
+  if (g.status !== 'ok' || !g.data.length) { AC.setText(el, g.status === 'error' ? 'sin datos' : '—'); return; }
+  const v = g.data[0][field];
+  AC.setText(el, fmt(v), clsFn ? clsFn(v) : null);
+});
+const p35cls = (v) => v > 0.10 ? 'bad' : v > 0.05 ? 'warn' : 'good';
+kp('p35', 'prob_caida_35', (v) => AC.pct(v), p35cls);
+kp('k-p35', 'prob_caida_35', (v) => AC.pct(v), p35cls);
+kp('k-btc-vol', 'vol_btc_garch_63d', (v) => AC.pct(v, 0));
+kp('k-dd', 'caida_actual', (v) => AC.pct(v), (v) => v < -0.2 ? 'bad' : v < -0.1 ? 'warn' : null);
+kp('k-vol', 'vol_anual', (v) => AC.pct(v));
+kp('k-cagr', 'cagr_5a', (v) => AC.pct(v));
+kp('k-spy-cagr', 'spy_cagr_5a', (v) => AC.pct(v));
+kp('k-mdd', 'max_caida_5a', (v) => AC.pct(v));
+kp('k-spy-mdd', 'spy_max_caida_5a', (v) => AC.pct(v));
+kp('prop-costo', 'costo_rebalanceo', (v) => AC.pct(v, 2));
+kp('k-mc50', 'ret12_p50', (v) => AC.sgn(v));
+kp('k-mc5', 'ret12_p5', (v) => AC.sgn(v));
+kp('k-mc95', 'ret12_p95', (v) => AC.sgn(v));
+kp('k-pperd', 'prob_perdida_12m', (v) => AC.pct(v));
+kp('k-mdd50', 'caida12_p50', (v) => AC.pct(v));
+kp('k-var', 'var95_semanal', (v) => '-' + AC.pct(v));
+kp('k-cvar', 'cvar95_semanal', (v) => '-' + AC.pct(v));
+
+dash.draw('pesos-nota', (el) => {
+  const g = dash.data('cartera_kpi');
+  if (g.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
+  const real = g.data[0].pesos_reales === true || g.data[0].pesos_reales === 'true';
+  el.textContent = real ? 'Cartera: tus pesos actuales' : 'Cartera: 85,5% SPY / 14,5% BTC (pesos de referencia; se pueden actualizar)';
+});
+dash.draw('fecha', (el) => {
+  const g = dash.data('estado');
+  if (g.status !== 'ok' || !g.data.length) { el.textContent = '—'; return; }
+  const d = new Date(g.data[0].ultimo_dato_mercado + 'T00:00:00Z');
+  el.textContent = d3.utcFormat('%d/%m/%Y')(d);
+});
+
+const regText = (name, modelo, field, fmt) => dash.draw(name, (el) => {
+  const r = AC.cur(modelo);
+  if (!r) { AC.setText(el, dash.data('regimenes').status === 'error' ? 'sin datos' : '—'); return; }
+  AC.setText(el, fmt ? fmt(r[field]) : r[field], field === 'estado' && /Crisis|Estrés/.test(r.estado) ? 'bad' : null);
+});
+regText('reg-mkt', 'Mercado', 'estado');
+regText('reg-mkt-p', 'Mercado', 'prob_hoy', (v) => AC.pct(v, 0));
+regText('reg-btc', 'BTC', 'estado');
+regText('k-reg-mkt', 'Mercado', 'estado');
+regText('k-reg-mkt-1s', 'Mercado', 'prob_1s', (v) => AC.pct(v, 0));
+regText('k-reg-mkt-dur', 'Mercado', 'duracion_semanas', (v) => AC.num(v, 0));
+regText('k-reg-btc', 'BTC', 'estado');
+
+dash.draw('prop-frase', (el) => {
+  const g = dash.data('propuesta');
+  if (g.status !== 'ok') { el.textContent = g.status === 'error' ? 'No se pudo cargar la propuesta.' : '—'; return; }
+  const moves = g.data.filter((r) => Math.abs(+r.cambio) >= 0.005).sort((a, b) => Math.abs(b.cambio) - Math.abs(a.cambio));
+  if (!moves.length) { el.textContent = 'Esta semana no hay cambios: ninguna señal justifica pagar la comisión.'; return; }
+  const parts = moves.map((r) => `${+r.cambio > 0 ? 'subir' : 'bajar'} ${r.activo} a ${AC.pct(+r.recomendado, 0)}`);
+  el.textContent = 'El modelo sugiere ' + parts.join(', ') + '.';
+});
+
+dash.draw('prop-tabla', (tb) => {
+  const g = dash.data('propuesta');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  const rows = g.data.filter((r) => +r.actual > 0 || +r.recomendado > 0 || +r.confianza >= 0.3);
+  AC.table(tb, rows, [
+    ['activo'], ['actual', (v) => AC.pct(+v)], ['recomendado', (v) => AC.pct(+v)],
+    ['cambio', (v) => Math.abs(v) < 0.0005 ? '—' : AC.pp(+v), (v) => v > 0.0005 ? 'good' : v < -0.0005 ? 'bad' : null],
+    ['opinion_regimen', (v) => AC.sgn(+v)], ['t', (v) => AC.num(+v, 1), (v) => Math.abs(v) >= 2 ? 'good' : Math.abs(v) < 1 ? 'warn' : null],
+    ['confianza', (v) => AC.pct(+v, 0)], ['retorno_posterior', (v) => AC.sgn(+v)]
+  ], 'activo');
+});
+</script>
+
+<script>
+// ---------- regímenes
+dash.draw('reg-tabla', (tb) => {
+  const g = dash.data('regimenes');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  const rows = g.data.filter((r) => r.modelo === AC.modelo).sort((a, b) => a.orden - b.orden);
+  AC.table(tb, rows, [
+    ['estado'], ['prob_hoy', (v) => AC.pct(+v)], ['prob_1s', (v) => AC.pct(+v)],
+    ['prob_4s', (v) => AC.pct(+v)], ['prob_13s', (v) => AC.pct(+v)], ['duracion_semanas', (v) => AC.num(+v, 0)]
+  ], ['modelo', 'estado'], (r) => r.es_actual === true || r.es_actual === 'true');
+});
+
+function heatmap(el, rows, opts) {
+  const states = Array.from(new Map(rows.sort((a, b) => a.i - b.i).map((r) => [r.i, r.desde])).values());
+  const n = states.length;
+  const W = el.clientWidth || 320;
+  const labW = Math.min(150, W * 0.32), top = 46;
+  const cell = Math.max(28, Math.min(70, (W - labW - 8) / n));
+  const H = top + cell * n + 4;
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', opts.label);
+  const color = d3.scaleLinear().domain([0, 1]).range([0.06, 0.9]);
+  const tip = AC.tip(el);
+  states.forEach((s, j) => {
+    svg.append('text').attr('x', labW + j * cell + cell / 2).attr('y', top - 8).attr('text-anchor', 'end')
+      .attr('transform', `rotate(-30 ${labW + j * cell + cell / 2} ${top - 8})`).text(s.length > 16 ? s.slice(0, 15) + '…' : s);
+    svg.append('text').attr('x', labW - 6).attr('y', top + j * cell + cell / 2 + 4).attr('text-anchor', 'end')
+      .style('font-weight', opts.curRow === s ? '600' : null).text(s.length > 22 ? s.slice(0, 21) + '…' : s);
+  });
+  rows.forEach((r) => {
+    const g = svg.append('g');
+    g.append('rect').attr('x', labW + r.j * cell + 1).attr('y', top + r.i * cell + 1).attr('width', cell - 2).attr('height', cell - 2)
+      .attr('rx', 3).style('fill', dash.colors[0]).style('fill-opacity', color(+r.prob))
+      .style('stroke', opts.curRow === r.desde ? 'var(--color-fg)' : 'none').style('stroke-width', 1.5);
+    g.append('text').attr('x', labW + r.j * cell + cell / 2).attr('y', top + r.i * cell + cell / 2 + (opts.counts ? 0 : 4))
+      .attr('text-anchor', 'middle').style('fill', +r.prob > 0.55 ? 'var(--color-bg)' : 'var(--color-fg)')
+      .text(cell >= 34 ? Math.round(r.prob * 100) + '%' : Math.round(r.prob * 100));
+    if (opts.counts && cell >= 44) g.append('text').attr('x', labW + r.j * cell + cell / 2).attr('y', top + r.i * cell + cell / 2 + 13)
+      .attr('text-anchor', 'middle').style('fill', +r.prob > 0.55 ? 'var(--color-bg)' : 'var(--color-fg-muted)').text(`(${r.casos})`);
+    g.on('pointermove', (e) => { const [x, y] = d3.pointer(e, el); tip.show([`${r.desde} → ${r.hacia}`, `${AC.pct(+r.prob)}${opts.counts ? ` · ${r.casos} casos` : ''}`], x, y); })
+      .on('pointerleave', () => tip.hide());
+  });
+}
+
+dash.draw('heat-trans', (el) => {
+  const g = dash.data('transiciones');
+  if (g.status !== 'ok') { el.replaceChildren(); if (g.status === 'error') el.textContent = 'No se pudo cargar la matriz.'; return; }
+  const cur = AC.cur(AC.modelo);
+  heatmap(el, g.data.filter((r) => r.modelo === AC.modelo).map((r) => ({...r, i: +r.i, j: +r.j})),
+    {label: `Matriz de transición semanal del régimen de ${AC.modelo}`, curRow: cur && cur.estado});
+});
+dash.draw('heat-emp', (el) => {
+  const g = dash.data('markov_empirico');
+  if (g.status !== 'ok') { el.replaceChildren(); if (g.status === 'error') el.textContent = 'No se pudo cargar la matriz.'; return; }
+  const rows = g.data.filter((r) => r.modelo === AC.modelo).map((r) => ({...r, i: +r.i, j: +r.j}));
+  const cur = rows.find((r) => r.es_actual === true || r.es_actual === 'true');
+  heatmap(el, rows, {label: `Cadena de Markov empírica de ${AC.modelo} por quintiles de retorno semanal`, curRow: cur && cur.desde, counts: true});
+});
+
+dash.draw('hist-legend', (el) => {
+  const g = dash.data('regimenes');
+  if (g.status !== 'ok') { el.replaceChildren(); return; }
+  const st = g.data.filter((r) => r.modelo === AC.modelo).sort((a, b) => a.orden - b.orden);
+  const cols = AC.regColors(st.length);
+  el.replaceChildren(...st.map((s, i) => { const sp = document.createElement('span'); const ic = document.createElement('i'); ic.style.background = cols[i]; sp.append(ic, s.estado); return sp; }),
+    (() => { const sp = document.createElement('span'); const ic = document.createElement('i'); ic.style.background = 'var(--color-fg)'; ic.style.height = '2px'; sp.append(ic, AC.modelo === 'BTC' ? 'Precio BTC (escala log.)' : 'Precio SPY (escala log.)'); return sp; })());
+});
+
+dash.draw('hist-reg', (el) => {
+  const g = dash.data('regimen_historia'), r = dash.data('regimenes');
+  if (g.status !== 'ok' || r.status !== 'ok') { el.replaceChildren(); if (g.status === 'error') el.textContent = 'No se pudo cargar la historia.'; return; }
+  const st = r.data.filter((x) => x.modelo === AC.modelo).sort((a, b) => a.orden - b.orden);
+  const rows = g.data.filter((x) => x.modelo === AC.modelo).map((x) => ({...x, d: new Date(x.fecha + 'T00:00:00Z')}));
+  const keys = st.map((_, i) => 'p' + i);
+  const W = el.clientWidth || 600, H = 280, m = {t: 8, r: 44, b: 24, l: 34};
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', `Probabilidad de cada régimen de ${AC.modelo} en el tiempo, con el precio`);
+  const x = d3.scaleUtc().domain(d3.extent(rows, (d) => d.d)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  const stack = d3.stack().keys(keys).value((d, k) => +d[k] || 0)(rows);
+  const cols = AC.regColors(st.length);
+  svg.append('g').selectAll('path').data(stack).join('path').style('fill', (d, i) => cols[i]).style('fill-opacity', 0.55)
+    .attr('d', d3.area().x((d) => x(d.data.d)).y0((d) => y(d[0])).y1((d) => y(d[1])).curve(d3.curveStepAfter));
+  const px = rows.filter((d) => d.precio != null);
+  if (px.length) {
+    const yp = d3.scaleLog().domain(d3.extent(px, (d) => +d.precio)).range([H - m.b, m.t]).nice();
+    svg.append('path').datum(px).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.4)
+      .attr('d', d3.line().x((d) => x(d.d)).y((d) => yp(+d.precio)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yp).ticks(4, '~s'));
+  }
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 110))));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4, '.0%'));
+  const tip = AC.tip(el), bis = d3.bisector((d) => d.d).center;
+  const vline = svg.append('line').style('stroke', 'var(--cds-chart-reference)').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (e) => {
+      const [mx, my] = d3.pointer(e, el); const d = rows[bis(rows, x.invert(d3.pointer(e)[0]))];
+      vline.attr('x1', x(d.d)).attr('x2', x(d.d)).style('opacity', 1);
+      tip.show([d3.utcFormat('%d/%m/%Y')(d.d), ...st.map((s, i) => `${s.estado}: ${AC.pct(+d['p' + i], 0)}`), d.precio != null ? `Precio: ${AC.num(+d.precio, 0)}` : ''].filter(Boolean), mx, my);
+    }).on('pointerleave', () => { tip.hide(); vline.style('opacity', 0); });
+});
+</script>
+
+<script>
+// ---------- riesgo
+dash.draw('fan', (el) => {
+  const g = dash.data('montecarlo');
+  if (g.status !== 'ok') { el.replaceChildren(); if (g.status === 'error') el.textContent = 'No se pudo cargar la simulación.'; return; }
+  const rows = g.data.map((r) => ({s: +r.semana, p5: 100 * r.p5, p25: 100 * r.p25, p50: 100 * r.p50, p75: 100 * r.p75, p95: 100 * r.p95}));
+  rows.unshift({s: 0, p5: 100, p25: 100, p50: 100, p75: 100, p95: 100});
+  const W = el.clientWidth || 600, H = 260, m = {t: 10, r: 46, b: 26, l: 40};
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Abanico de escenarios del valor de la cartera a 52 semanas');
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (d) => d.s)]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([d3.min(rows, (d) => d.p5) * 0.97, d3.max(rows, (d) => d.p95) * 1.02]).range([H - m.b, m.t]).nice();
+  svg.append('g').attr('class', 'gridl').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('path').datum(rows).style('fill', dash.colors[0]).style('fill-opacity', 0.15).attr('d', d3.area().x((d) => x(d.s)).y0((d) => y(d.p5)).y1((d) => y(d.p95)));
+  svg.append('path').datum(rows).style('fill', dash.colors[0]).style('fill-opacity', 0.3).attr('d', d3.area().x((d) => x(d.s)).y0((d) => y(d.p25)).y1((d) => y(d.p75)));
+  svg.append('path').datum(rows).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2).attr('d', d3.line().x((d) => x(d.s)).y((d) => y(d.p50)));
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(65)).attr('y2', y(65)).style('stroke', 'var(--cds-chart-status-critical)').style('stroke-dasharray', '4 3');
+  svg.append('text').attr('x', W - m.r).attr('y', y(65) - 4).attr('text-anchor', 'end').text('Límite -35%');
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((d) => d + ' sem'));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
+  const last = rows[rows.length - 1];
+  [['p95', 'p95'], ['p50', 'mediana'], ['p5', 'p5']].forEach(([k, lab]) => svg.append('text').attr('x', W - m.r + 4).attr('y', y(last[k]) + 4).text(Math.round(last[k])));
+  const tip = AC.tip(el), bis = d3.bisector((d) => d.s).center;
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (e) => { const [mx, my] = d3.pointer(e, el); const d = rows[bis(rows, x.invert(d3.pointer(e)[0]))];
+      tip.show([`Semana ${d.s}`, `p95: ${AC.num(d.p95, 1)}`, `p75: ${AC.num(d.p75, 1)}`, `Mediana: ${AC.num(d.p50, 1)}`, `p25: ${AC.num(d.p25, 1)}`, `p5: ${AC.num(d.p5, 1)}`], mx, my); })
+    .on('pointerleave', () => tip.hide());
+});
+
+dash.draw('riskbars', (el) => {
+  const g = dash.data('propuesta');
+  if (g.status !== 'ok') { el.replaceChildren(); if (g.status === 'error') el.textContent = 'No se pudo cargar.'; return; }
+  const rows = g.data.filter((r) => +r.actual > 0);
+  const W = el.clientWidth || 320, rowH = 46, m = {t: 6, r: 50, l: 48}, H = m.t + rows.length * rowH + 22;
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Peso en dinero y aporte al riesgo de cada activo');
+  const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+  rows.forEach((r, i) => {
+    const y0 = m.t + i * rowH;
+    svg.append('text').attr('x', m.l - 6).attr('y', y0 + 18).attr('text-anchor', 'end').text(r.activo);
+    [['actual', 'Dinero', 'var(--cds-chart-muted)', 0], ['contribucion_riesgo', 'Riesgo', dash.colors[0], 18]].forEach(([f, lab, c, dy]) => {
+      svg.append('rect').attr('x', m.l).attr('y', y0 + dy + 4).attr('height', 14).attr('width', Math.max(1, x(+r[f]) - m.l)).style('fill', c).attr('rx', 2);
+      svg.append('text').attr('x', x(+r[f]) + 4).attr('y', y0 + dy + 15).text(`${lab} ${AC.pct(+r[f], 0)}`);
+    });
+  });
+});
+
+dash.draw('estres-tabla', (tb) => {
+  const g = dash.data('estres');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  const c = (v) => v == null ? null : v < -0.35 ? 'bad' : v < -0.2 ? 'warn' : null;
+  AC.table(tb, g.data, [['escenario'], ['cartera', (v) => AC.sgn(v), c], ['spy', (v) => AC.sgn(v), c], ['btc', (v) => v == null ? 'sin datos' : AC.sgn(v), c]], 'escenario');
+});
+</script>
+
+<script>
+// ---------- backtest
+dash.draw('bt-frase', (el) => {
+  const g = dash.data('backtest_resumen');
+  if (g.status !== 'ok') { el.textContent = '—'; return; }
+  const own = g.data.find((r) => r.estrategia === 'Regímenes de Markov'), bh = g.data.find((r) => r.estrategia === 'Buy & hold SPY');
+  if (!own || !bh) { el.textContent = '—'; return; }
+  const diff = own.cagr - bh.cagr;
+  el.textContent = `La estrategia de regímenes rindió ${AC.pct(own.cagr)} anual frente a ${AC.pct(bh.cagr)} del buy & hold del SPY (${AC.pp(diff)}), con caída máxima de ${AC.pct(own.max_caida)} contra ${AC.pct(bh.max_caida)}. ` +
+    (Math.abs(diff) < 0.01 && Math.abs(own.sharpe - bh.sharpe) < 0.1 ? 'Por ahora no hay una ventaja clara: el valor del sistema hoy está en medir y controlar el riesgo, no en ganarle al índice.' : diff > 0 ? 'Supera al índice en el período, aunque conviene confirmarlo con más años fuera de muestra.' : 'Queda por debajo del índice en el período.');
+});
+const btColor = (i) => dash.colors[i % dash.colors.length];
+dash.draw('bt-legend', (el) => {
+  const g = dash.data('backtest_resumen');
+  if (g.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...g.data.map((r, i) => { const sp = document.createElement('span'); const ic = document.createElement('i'); ic.style.background = btColor(i); sp.append(ic, r.estrategia); return sp; }));
+});
+dash.draw('bt-chart', (el) => {
+  const g = dash.data('backtest_curvas'), s = dash.data('backtest_resumen');
+  if (g.status !== 'ok' || s.status !== 'ok') { el.replaceChildren(); if (g.status === 'error') el.textContent = 'No se pudo cargar el backtest.'; return; }
+  const rows = g.data.map((r) => ({...r, d: new Date(r.fecha + 'T00:00:00Z')}));
+  const series = s.data.map((r, i) => ({name: r.estrategia, key: r.serie, color: btColor(i)}));
+  const W = el.clientWidth || 600, H = 280, m = {t: 10, r: 12, b: 24, l: 40};
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Evolución de USD 1 en cada estrategia, escala logarítmica');
+  const x = d3.scaleUtc().domain(d3.extent(rows, (d) => d.d)).range([m.l, W - m.r]);
+  const all = rows.flatMap((r) => series.map((sr) => +r[sr.key])).filter((v) => v > 0);
+  const y = d3.scaleLog().domain(d3.extent(all)).range([H - m.b, m.t]).nice();
+  svg.append('g').attr('class', 'gridl').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  series.forEach((sr) => svg.append('path').datum(rows).style('fill', 'none').style('stroke', sr.color).style('stroke-width', sr.name === 'Regímenes de Markov' ? 2.2 : 1.3)
+    .attr('d', d3.line().x((d) => x(d.d)).y((d) => y(Math.max(+d[sr.key], 1e-3)))));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 110))));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5, '~g'));
+  const tip = AC.tip(el), bis = d3.bisector((d) => d.d).center;
+  const vline = svg.append('line').style('stroke', 'var(--cds-chart-reference)').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (e) => { const [mx, my] = d3.pointer(e, el); const d = rows[bis(rows, x.invert(d3.pointer(e)[0]))];
+      vline.attr('x1', x(d.d)).attr('x2', x(d.d)).style('opacity', 1);
+      tip.show([d3.utcFormat('%d/%m/%Y')(d.d), ...series.map((sr) => `${sr.name}: ${AC.num(+d[sr.key], 2)}`)], mx, my); })
+    .on('pointerleave', () => { tip.hide(); vline.style('opacity', 0); });
+});
+dash.draw('bt-tabla', (tb) => {
+  const g = dash.data('backtest_resumen');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  AC.table(tb, g.data, [['estrategia'], ['cagr', (v) => AC.pct(v)], ['vol', (v) => AC.pct(v)], ['sharpe', (v) => AC.num(v)],
+    ['max_caida', (v) => AC.pct(v)], ['calmar', (v) => AC.num(v)], ['final', (v) => AC.num(v, 1)]], 'estrategia');
+});
+</script>
+
+<script>
+// ---------- universo y macro
+dash.draw('ced-tabla', (tb) => {
+  const g = dash.data('cedears');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  const bad = (r) => r.dato_sospechoso === true || r.dato_sospechoso === 'true';
+  let rows = g.data.filter((r) => r.mom_12_1 != null && !bad(r));
+  if (AC.orden === 'momentum') rows = rows.filter((r) => r.ranking_momentum != null).sort((a, b) => a.ranking_momentum - b.ranking_momentum);
+  else if (AC.orden === 'ccl') rows = rows.filter((r) => r.ccl_desvio_vs_mediana != null).sort((a, b) => a.ccl_desvio_vs_mediana - b.ccl_desvio_vs_mediana);
+  else rows = rows.filter((r) => r.dist_max_52s != null).sort((a, b) => a.dist_max_52s - b.dist_max_52s);
+  const pn = (v) => v > 0 ? 'good' : v < 0 ? 'bad' : null;
+  AC.table(tb, rows.slice(0, 30), [['byma'], ['ret_1m', (v) => AC.sgn(v), pn], ['ret_12m', (v) => AC.sgn(v, 0), pn], ['mom_12_1', (v) => AC.sgn(v, 0), pn],
+    ['vs_ma200', (v) => AC.sgn(v), pn], ['rsi14', (v) => AC.num(v, 0), (v) => v > 70 ? 'warn' : v < 30 ? 'warn' : null], ['vol_3m', (v) => AC.pct(v, 0)],
+    ['dist_max_52s', (v) => AC.pct(v, 0)], ['ccl_desvio_vs_mediana', (v) => AC.sgn(v)], ['spread_rel', (v) => AC.pct(v, 2)]], 'byma');
+});
+dash.draw('cripto-tabla', (tb) => {
+  const g = dash.data('cripto');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  AC.table(tb, g.data, [['activo'], ['precio', (v) => v >= 100 ? d3.format(',.0f')(v) : AC.num(v, v >= 1 ? 2 : 4)], ['cambio_24h', (v) => AC.sgn(v), (v) => v > 0 ? 'good' : v < 0 ? 'bad' : null], ['volumen_24h_usd', (v) => AC.big(v)]], 'par');
+});
+dash.draw('macro-tabla', (tb) => {
+  const g = dash.data('macro');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  const f = (v) => v == null ? '—' : Math.abs(v) >= 1000 ? d3.format(',.0f')(v) : AC.num(v, 2);
+  const ch = (v) => v == null ? '—' : (v > 0 ? '+' : '') + f(v);
+  AC.table(tb, g.data, [['nombre'], ['valor', f], ['cambio_1m', ch], ['cambio_12m', ch], ['percentil_10a', (v) => AC.pct(v, 0), (v) => v > 0.9 || v < 0.1 ? 'warn' : null],
+    ['fecha', (v) => v ? d3.utcFormat('%d/%m/%Y')(new Date(v + 'T00:00:00Z')) : '—']], 'serie');
+});
+</script>
