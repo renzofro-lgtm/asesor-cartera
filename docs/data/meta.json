@@ -9,7 +9,65 @@
   "cartera": "ok",
   "backtest": "ok"
  },
- "generado": "2026-12-04T17:54:52.794422+00:00",
+ "generado": "2026-12-04T18:03:58.638987+00:00",
  "corrida": "semanal",
+ "calidad_datos": {
+  "antes_de_limpiar": {
+   "BIL": {
+    "inicio": "2007-05-30",
+    "problemas": [
+     "precio congelado 10+ días"
+    ]
+   },
+   "EWZ": {
+    "inicio": "2004-01-02",
+    "problemas": [
+     {
+      "saltos": {
+       "2008-10-13": 0.2558
+      }
+     }
+    ]
+   },
+   "SLV": {
+    "inicio": "2006-04-28",
+    "problemas": [
+     {
+      "saltos": {
+       "2026-01-30": -0.2854
+      }
+     }
+    ]
+   }
+  },
+  "despues": {
+   "BIL": {
+    "inicio": "2007-05-30",
+    "problemas": [
+     "precio congelado 10+ días"
+    ]
+   },
+   "EWZ": {
+    "inicio": "2004-01-02",
+    "problemas": [
+     {
+      "saltos": {
+       "2008-10-13": 0.2558
+      }
+     }
+    ]
+   },
+   "SLV": {
+    "inicio": "2006-04-28",
+    "problemas": [
+     {
+      "saltos": {
+       "2026-01-30": -0.2854
+      }
+     }
+    ]
+   }
+  }
+ },
  "ultimo_dato_mercado": "2026-12-04"
 }
