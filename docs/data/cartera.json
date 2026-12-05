@@ -8,9 +8,9 @@
   "cagr": 0.10554,
   "vol": 0.181451,
   "sharpe": 0.644383,
-  "sortino": 0.911249,
+  "sortino": 0.911248,
   "max_caida": -0.296837,
-  "calmar": 0.355549,
+  "calmar": 0.355548,
   "peor_periodo": -0.093044,
   "mejor_periodo": 0.064466,
   "pct_periodos_positivos": 0.565385,
@@ -20,8 +20,8 @@
  "rendimiento_spy_5a": {
   "cagr": 0.105832,
   "vol": 0.168455,
-  "sharpe": 0.681857,
-  "sortino": 1.00016,
+  "sharpe": 0.681856,
+  "sortino": 1.000159,
   "max_caida": -0.239272,
   "calmar": 0.442309,
   "peor_periodo": -0.090667,
@@ -36,8 +36,8 @@
   "cvar_historico": 0.060934,
   "var_normal": 0.040055,
   "var_cornish_fisher": 0.042309,
-  "asimetria": -0.547011,
-  "exceso_curtosis": 3.276385
+  "asimetria": -0.547014,
+  "exceso_curtosis": 3.27639
  },
  "contribucion_riesgo": {
   "SPY": 0.6633,
@@ -110,22 +110,22 @@
  "garch": {
   "SPY": {
    "vol_actual_anual": 0.22444,
-   "vol_pronostico_5d_anual": 0.241471,
-   "vol_pronostico_21d_anual": 0.233425,
-   "vol_pronostico_63d_anual": 0.217621,
+   "vol_pronostico_5d_anual": 0.24147,
+   "vol_pronostico_21d_anual": 0.233424,
+   "vol_pronostico_63d_anual": 0.217619,
    "persistencia": 0.981137,
-   "vol_largo_plazo_anual": 0.173756,
-   "grados_libertad_t": 5.791055
+   "vol_largo_plazo_anual": 0.173753,
+   "grados_libertad_t": 5.791162
   },
   "BTC": {
    "vol_actual_anual": 0.731018,
    "vol_pronostico_5d_anual": 1.011491,
-   "vol_pronostico_21d_anual": 1.050612,
+   "vol_pronostico_21d_anual": 1.050613,
    "vol_pronostico_63d_anual": 1.146975,
    "persistencia": 1.0,
    "vol_largo_plazo_anual": null,
    "nota": "Persistencia ≈ 1: los shocks de volatilidad no se disipan (IGARCH).",
-   "grados_libertad_t": 3.120471
+   "grados_libertad_t": 3.12047
   }
  },
  "montecarlo": {
@@ -357,7 +357,7 @@
     1.3407,
     1.3476,
     1.3546,
-    1.3627,
+    1.3626,
     1.3691,
     1.3767,
     1.3872,
@@ -369,7 +369,7 @@
     1.0501,
     1.0753,
     1.0968,
-    1.1141,
+    1.1142,
     1.1321,
     1.1477,
     1.1653,
@@ -392,7 +392,7 @@
     1.4184,
     1.4361,
     1.4475,
-    1.464,
+    1.4641,
     1.4799,
     1.4943,
     1.5122,
@@ -413,7 +413,7 @@
     1.7609,
     1.7723,
     1.7884,
-    1.8051,
+    1.8052,
     1.8212,
     1.8373,
     1.8581,
@@ -442,16 +442,16 @@
    0.7513,
    0.0,
    0.0,
-   0.0991,
-   0.1496,
+   0.099,
+   0.1497,
    0.0
   ],
   "recomendado_tras_banda": [
    0.7513,
    0.0,
    0.0,
-   0.0991,
-   0.1496,
+   0.099,
+   0.1497,
    0.0
   ],
   "hrp_referencia": [
@@ -495,8 +495,8 @@
    0.0062
   ],
   "muestra_efectiva_semanas": 352.6,
-  "retorno_esperado_anual": 0.121027,
-  "vol_esperada_anual": 0.176723,
+  "retorno_esperado_anual": 0.121036,
+  "vol_esperada_anual": 0.17673,
   "vol_maxima_permitida": 0.2,
   "probabilidades_regimen_proxima_semana": {
    "Crisis": 0.0116,
@@ -504,7 +504,7 @@
    "Normal": 0.0129,
    "Calma": 0.0181
   },
-  "costo_estimado_rebalanceo": 0.00183,
+  "costo_estimado_rebalanceo": 0.001829,
   "metodo": "Black-Litterman: prior = cartera actual; opiniones = retorno esperado por régimen con confianza según estadístico t; media-varianza con costos, topes y volatilidad máxima."
  }
 }
