@@ -3,38 +3,38 @@
   {
    "serie": "DGS10",
    "nombre": "Bono EE. UU. 10 años (%)",
-   "valor": 5.07,
-   "fecha": "2026-12-02",
-   "cambio_1m": 0.16,
-   "cambio_12m": 0.98,
+   "valor": 5.08,
+   "fecha": "2026-12-03",
+   "cambio_1m": 0.13,
+   "cambio_12m": 1.02,
    "percentil_10a": 0.990476
   },
   {
    "serie": "DGS2",
    "nombre": "Bono EE. UU. 2 años (%)",
    "valor": 4.86,
-   "fecha": "2026-12-02",
-   "cambio_1m": 0.27,
-   "cambio_12m": 1.35,
+   "fecha": "2026-12-03",
+   "cambio_1m": 0.25,
+   "cambio_12m": 1.37,
    "percentil_10a": 0.953571
   },
   {
    "serie": "T10Y2Y",
    "nombre": "Pendiente curva 10a-2a (pp)",
    "valor": 0.22,
-   "fecha": "2026-12-03",
-   "cambio_1m": -0.12,
-   "cambio_12m": -0.35,
-   "percentil_10a": 0.36746
+   "fecha": "2026-12-04",
+   "cambio_1m": -0.1,
+   "cambio_12m": -0.37,
+   "percentil_10a": 0.367857
   },
   {
    "serie": "T10Y3M",
    "nombre": "Pendiente curva 10a-3m (pp)",
-   "valor": 0.74,
-   "fecha": "2026-12-03",
-   "cambio_1m": 0.0,
-   "cambio_12m": 0.4,
-   "percentil_10a": 0.594841
+   "valor": 0.67,
+   "fecha": "2026-12-04",
+   "cambio_1m": -0.02,
+   "cambio_12m": 0.27,
+   "percentil_10a": 0.568651
   },
   {
    "serie": "BAMLH0A0HYM2",
@@ -58,7 +58,7 @@
    "serie": "DFF",
    "nombre": "Tasa Fed Funds efectiva (%)",
    "valor": 3.89,
-   "fecha": "2026-12-02",
+   "fecha": "2026-12-03",
    "cambio_1m": 0.01,
    "cambio_12m": 0.0,
    "percentil_10a": 0.583333
@@ -66,11 +66,11 @@
   {
    "serie": "T10YIE",
    "nombre": "Inflación implícita 10 años (%)",
-   "valor": 2.13,
-   "fecha": "2026-12-03",
-   "cambio_1m": -0.17,
-   "cambio_12m": -0.11,
-   "percentil_10a": 0.417063
+   "valor": 2.11,
+   "fecha": "2026-12-04",
+   "cambio_1m": -0.15,
+   "cambio_12m": -0.15,
+   "percentil_10a": 0.39127
   },
   {
    "serie": "DTWEXBGS",
@@ -1178,7 +1178,7 @@
     0.83,
     0.6,
     0.59,
-    0.74
+    0.67
    ]
   },
   "BAMLH0A0HYM2": {
@@ -2550,7 +2550,7 @@
     5.15,
     4.92,
     4.94,
-    5.07
+    5.08
    ]
   },
   "NFCI": {
