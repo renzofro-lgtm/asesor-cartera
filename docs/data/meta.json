@@ -4,11 +4,11 @@
   "regimen_mercado": "ok",
   "regimen_btc": "ok",
   "tecnico": "ok",
-  "universo": "ok",
+  "universo": "error: unsupported operand type(s) for +: 'NoneType' and 'NoneType'",
   "macro": "ok",
   "cartera": "ok"
  },
- "generado": "2026-12-08T07:18:39.918066+00:00",
+ "generado": "2026-12-09T06:10:09.965439+00:00",
  "corrida": "diaria",
  "calidad_datos": {
   "antes_de_limpiar": {
@@ -68,5 +68,5 @@
    }
   }
  },
- "ultimo_dato_mercado": "2026-12-07"
+ "ultimo_dato_mercado": "2026-12-08"
 }
