@@ -3,74 +3,74 @@
   {
    "serie": "DGS10",
    "nombre": "Bono EE. UU. 10 años (%)",
-   "valor": 4.92,
-   "fecha": "2026-12-09",
-   "cambio_1m": 0.04,
-   "cambio_12m": 0.74,
-   "percentil_10a": 0.978175
+   "valor": 4.93,
+   "fecha": "2026-12-10",
+   "cambio_1m": -0.05,
+   "cambio_12m": 0.8,
+   "percentil_10a": 0.978968
   },
   {
    "serie": "DGS2",
    "nombre": "Bono EE. UU. 2 años (%)",
    "valor": 4.78,
-   "fecha": "2026-12-09",
-   "cambio_1m": 0.22,
-   "cambio_12m": 1.17,
+   "fecha": "2026-12-10",
+   "cambio_1m": 0.05,
+   "cambio_12m": 1.24,
    "percentil_10a": 0.93373
   },
   {
    "serie": "T10Y2Y",
    "nombre": "Pendiente curva 10a-2a (pp)",
-   "valor": 0.15,
-   "fecha": "2026-12-10",
-   "cambio_1m": -0.1,
-   "cambio_12m": -0.44,
-   "percentil_10a": 0.281349
+   "valor": 0.14,
+   "fecha": "2026-12-11",
+   "cambio_1m": -0.11,
+   "cambio_12m": -0.48,
+   "percentil_10a": 0.274206
   },
   {
    "serie": "T10Y3M",
    "nombre": "Pendiente curva 10a-3m (pp)",
-   "valor": 0.57,
-   "fecha": "2026-12-10",
-   "cambio_1m": -0.11,
-   "cambio_12m": 0.13,
-   "percentil_10a": 0.532937
+   "valor": 0.51,
+   "fecha": "2026-12-11",
+   "cambio_1m": -0.17,
+   "cambio_12m": 0.03,
+   "percentil_10a": 0.492857
   },
   {
    "serie": "BAMLH0A0HYM2",
    "nombre": "Spread high yield EE. UU. (pp)",
-   "valor": 3.65,
-   "fecha": "2026-12-09",
-   "cambio_1m": 0.31,
-   "cambio_12m": 0.76,
-   "percentil_10a": 0.954198
+   "valor": 3.76,
+   "fecha": "2026-12-10",
+   "cambio_1m": 0.46,
+   "cambio_12m": 0.85,
+   "percentil_10a": 0.975827
   },
   {
    "serie": "BAMLC0A0CM",
    "nombre": "Spread grado de inversión EE. UU. (pp)",
-   "valor": 0.95,
-   "fecha": "2026-12-09",
-   "cambio_1m": 0.04,
-   "cambio_12m": 0.16,
-   "percentil_10a": 0.808917
+   "valor": 0.97,
+   "fecha": "2026-12-10",
+   "cambio_1m": 0.07,
+   "cambio_12m": 0.19,
+   "percentil_10a": 0.861146
   },
   {
    "serie": "DFF",
    "nombre": "Tasa Fed Funds efectiva (%)",
-   "valor": 3.89,
-   "fecha": "2026-12-09",
-   "cambio_1m": 0.01,
-   "cambio_12m": 0.0,
-   "percentil_10a": 0.583333
+   "valor": 4.14,
+   "fecha": "2026-12-10",
+   "cambio_1m": 0.26,
+   "cambio_12m": 0.25,
+   "percentil_10a": 0.6
   },
   {
    "serie": "T10YIE",
    "nombre": "Inflación implícita 10 años (%)",
-   "valor": 2.13,
-   "fecha": "2026-12-10",
-   "cambio_1m": -0.07,
-   "cambio_12m": -0.12,
-   "percentil_10a": 0.417063
+   "valor": 2.09,
+   "fecha": "2026-12-11",
+   "cambio_1m": -0.11,
+   "cambio_12m": -0.16,
+   "percentil_10a": 0.368254
   },
   {
    "serie": "DTWEXBGS",
@@ -84,11 +84,11 @@
   {
    "serie": "VIXCLS",
    "nombre": "VIX",
-   "valor": 20.73,
-   "fecha": "2026-12-09",
-   "cambio_1m": 0.81,
-   "cambio_12m": 3.8,
-   "percentil_10a": 0.710714
+   "valor": 26.23,
+   "fecha": "2026-12-10",
+   "cambio_1m": 6.77,
+   "cambio_12m": 10.46,
+   "percentil_10a": 0.878968
   },
   {
    "serie": "NFCI",
@@ -652,7 +652,7 @@
     0.29,
     0.25,
     0.22,
-    0.15
+    0.14
    ]
   },
   "T10Y3M": {
@@ -1178,7 +1178,7 @@
     0.6,
     0.59,
     0.67,
-    0.57
+    0.51
    ]
   },
   "BAMLH0A0HYM2": {
@@ -1498,7 +1498,7 @@
     3.76,
     3.68,
     3.55,
-    3.65
+    3.76
    ]
   },
   "VIXCLS": {
@@ -2024,7 +2024,7 @@
     35.89,
     23.76,
     21.67,
-    20.73
+    26.23
    ]
   },
   "DGS10": {
@@ -2550,7 +2550,7 @@
     4.92,
     4.94,
     5.01,
-    4.92
+    4.93
    ]
   },
   "NFCI": {

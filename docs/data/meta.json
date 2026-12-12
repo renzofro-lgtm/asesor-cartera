@@ -8,7 +8,7 @@
   "macro": "ok",
   "cartera": "ok"
  },
- "generado": "2026-12-11T11:12:27.753332+00:00",
+ "generado": "2026-12-12T11:32:52.751259+00:00",
  "corrida": "diaria",
  "calidad_datos": {
   "antes_de_limpiar": {
@@ -36,6 +36,11 @@
        "2026-01-30": -0.2854
       }
      }
+    ]
+   },
+   "XLC": {
+    "problemas": [
+     "sin datos"
     ]
    }
   },
@@ -65,8 +70,13 @@
       }
      }
     ]
+   },
+   "XLC": {
+    "problemas": [
+     "sin datos"
+    ]
    }
   }
  },
- "ultimo_dato_mercado": "2026-12-10"
+ "ultimo_dato_mercado": "2026-12-11"
 }
