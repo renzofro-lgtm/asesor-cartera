@@ -12,7 +12,7 @@
   "max_caida": -0.296837,
   "calmar": 0.353884,
   "peor_periodo": -0.093044,
-  "mejor_periodo": 0.064466,
+  "mejor_periodo": 0.064467,
   "pct_periodos_positivos": 0.565385,
   "anios": 5.0,
   "caida_actual": -0.148178
@@ -36,8 +36,8 @@
   "cvar_historico": 0.060934,
   "var_normal": 0.040158,
   "var_cornish_fisher": 0.042363,
-  "asimetria": -0.539125,
-  "exceso_curtosis": 3.264959
+  "asimetria": -0.539122,
+  "exceso_curtosis": 3.264951
  },
  "contribucion_riesgo": {
   "SPY": 0.664,
@@ -109,13 +109,13 @@
  ],
  "garch": {
   "SPY": {
-   "vol_actual_anual": 0.307534,
+   "vol_actual_anual": 0.307535,
    "vol_pronostico_5d_anual": 0.282147,
-   "vol_pronostico_21d_anual": 0.269901,
-   "vol_pronostico_63d_anual": 0.245447,
+   "vol_pronostico_21d_anual": 0.269902,
+   "vol_pronostico_63d_anual": 0.245449,
    "persistencia": 0.981097,
-   "vol_largo_plazo_anual": 0.173089,
-   "grados_libertad_t": 5.76171
+   "vol_largo_plazo_anual": 0.173091,
+   "grados_libertad_t": 5.761665
   },
   "BTC": {
    "vol_actual_anual": 0.971964,
@@ -232,7 +232,7 @@
     0.9897,
     0.9917,
     0.9947,
-    0.9971,
+    0.9972,
     0.999,
     1.0025,
     1.005,
@@ -305,7 +305,7 @@
     1.1938,
     1.1996,
     1.2052,
-    1.2097,
+    1.2096,
     1.2136,
     1.2181,
     1.2237,
@@ -386,8 +386,8 @@
     1.3544,
     1.374,
     1.3903,
-    1.4172,
-    1.4337,
+    1.4171,
+    1.4336,
     1.4523,
     1.4754,
     1.4938,
@@ -396,7 +396,7 @@
     1.5601,
     1.584,
     1.6131,
-    1.6338,
+    1.6337,
     1.6584,
     1.678,
     1.6978,
@@ -439,19 +439,19 @@
    0.0
   ],
   "objetivo": [
-   0.4942,
-   0.3323,
+   0.4943,
+   0.3322,
    0.0,
-   0.1291,
-   0.0444,
+   0.1292,
+   0.0443,
    0.0
   ],
   "recomendado_tras_banda": [
-   0.4942,
-   0.3323,
+   0.4943,
+   0.3322,
    0.0,
-   0.1291,
-   0.0444,
+   0.1292,
+   0.0443,
    0.0
   ],
   "hrp_referencia": [
@@ -490,13 +490,13 @@
    0.114,
    0.1488,
    0.1215,
-   0.0633,
+   0.0634,
    0.1513,
    0.0086
   ],
   "muestra_efectiva_semanas": 262.4,
-  "retorno_esperado_anual": 0.120702,
-  "vol_esperada_anual": 0.184816,
+  "retorno_esperado_anual": 0.120688,
+  "vol_esperada_anual": 0.184796,
   "vol_maxima_permitida": 0.2,
   "probabilidades_regimen_proxima_semana": {
    "Volatilidad elevada, curva positiva": 0.0119,
@@ -504,7 +504,7 @@
    "Normal": 0.0162,
    "Calma": 0.0254
   },
-  "costo_estimado_rebalanceo": 0.007501,
+  "costo_estimado_rebalanceo": 0.0075,
   "metodo": "Black-Litterman: prior = cartera actual; opiniones = retorno esperado por régimen con confianza según estadístico t; media-varianza con costos, topes y volatilidad máxima."
  }
 }
