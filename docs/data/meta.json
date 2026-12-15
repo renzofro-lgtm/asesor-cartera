@@ -6,11 +6,10 @@
   "tecnico": "ok",
   "universo": "ok",
   "macro": "ok",
-  "cartera": "ok",
-  "backtest": "ok"
+  "cartera": "ok"
  },
- "generado": "2026-12-13T04:26:53.182131+00:00",
- "corrida": "semanal",
+ "generado": "2026-12-15T15:45:48.122786+00:00",
+ "corrida": "diaria",
  "calidad_datos": {
   "antes_de_limpiar": {
    "BIL": {
@@ -69,5 +68,5 @@
    }
   }
  },
- "ultimo_dato_mercado": "2026-12-11"
+ "ultimo_dato_mercado": "2026-12-15"
 }
