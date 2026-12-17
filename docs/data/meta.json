@@ -8,7 +8,7 @@
   "macro": "ok",
   "cartera": "ok"
  },
- "generado": "2026-12-16T09:40:45.263729+00:00",
+ "generado": "2026-12-17T01:58:30.147506+00:00",
  "corrida": "diaria",
  "calidad_datos": {
   "antes_de_limpiar": {
@@ -16,11 +16,6 @@
     "inicio": "2007-05-30",
     "problemas": [
      "precio congelado 10+ días"
-    ]
-   },
-   "EFA": {
-    "problemas": [
-     "sin datos"
     ]
    },
    "EWZ": {
@@ -51,11 +46,6 @@
      "precio congelado 10+ días"
     ]
    },
-   "EFA": {
-    "problemas": [
-     "sin datos"
-    ]
-   },
    "EWZ": {
     "inicio": "2004-01-02",
     "problemas": [
@@ -78,5 +68,5 @@
    }
   }
  },
- "ultimo_dato_mercado": "2026-12-14"
+ "ultimo_dato_mercado": "2026-12-15"
 }
