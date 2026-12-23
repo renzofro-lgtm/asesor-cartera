@@ -13,175 +13,175 @@
    "what": "28 tickers",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:35.836633+00:00"
+   "ts": "2026-12-23T01:45:04.551909+00:00"
   },
   {
    "source": "binance",
    "what": "velas BTCUSDT",
    "ok": true,
-   "detail": "3415 días",
-   "ts": "2026-12-22T02:52:38.457293+00:00"
+   "detail": "3416 días",
+   "ts": "2026-12-23T01:45:08.128725+00:00"
   },
   {
    "source": "yfinance",
    "what": "1 tickers",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:38.616547+00:00"
+   "ts": "2026-12-23T01:45:08.329622+00:00"
   },
   {
    "source": "fred",
    "what": "DGS10",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:39.045847+00:00"
+   "ts": "2026-12-23T01:45:08.459903+00:00"
   },
   {
    "source": "fred",
    "what": "DGS2",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:39.222867+00:00"
+   "ts": "2026-12-23T01:45:08.503186+00:00"
   },
   {
    "source": "fred",
    "what": "T10Y2Y",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:39.406046+00:00"
+   "ts": "2026-12-23T01:45:08.563814+00:00"
   },
   {
    "source": "fred",
    "what": "T10Y3M",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:39.599882+00:00"
+   "ts": "2026-12-23T01:45:08.607760+00:00"
   },
   {
    "source": "fred",
    "what": "BAMLH0A0HYM2",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:39.709015+00:00"
+   "ts": "2026-12-23T01:45:08.636241+00:00"
   },
   {
    "source": "fred",
    "what": "BAMLC0A0CM",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:39.813573+00:00"
+   "ts": "2026-12-23T01:45:08.775248+00:00"
   },
   {
    "source": "fred",
    "what": "DFF",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:40.037780+00:00"
+   "ts": "2026-12-23T01:45:08.822243+00:00"
   },
   {
    "source": "fred",
    "what": "T10YIE",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:40.184068+00:00"
+   "ts": "2026-12-23T01:45:08.880866+00:00"
   },
   {
    "source": "fred",
    "what": "DTWEXBGS",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:40.334868+00:00"
+   "ts": "2026-12-23T01:45:08.914335+00:00"
   },
   {
    "source": "fred",
    "what": "VIXCLS",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:40.512792+00:00"
+   "ts": "2026-12-23T01:45:08.972568+00:00"
   },
   {
    "source": "fred",
    "what": "NFCI",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:40.653479+00:00"
+   "ts": "2026-12-23T01:45:09.003330+00:00"
   },
   {
    "source": "fred",
    "what": "ICSA",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:40.813223+00:00"
+   "ts": "2026-12-23T01:45:09.041893+00:00"
   },
   {
    "source": "fred",
    "what": "UNRATE",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:40.914161+00:00"
+   "ts": "2026-12-23T01:45:09.070347+00:00"
   },
   {
    "source": "fred",
    "what": "CPIAUCSL",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:52:41.014379+00:00"
+   "ts": "2026-12-23T01:45:09.213108+00:00"
   },
   {
    "source": "data912",
    "what": "arg_cedears",
    "ok": true,
-   "detail": "1073 especies",
-   "ts": "2026-12-22T02:52:52.415104+00:00"
+   "detail": "1077 especies",
+   "ts": "2026-12-23T01:45:20.830616+00:00"
   },
   {
    "source": "yfinance",
-   "what": "329 tickers",
+   "what": "306 tickers",
    "ok": true,
-   "detail": "sin datos: ['ABEV3', 'ADGO', 'BA.C', 'BBAS3', 'BBDC3', 'BNG', 'CSNA3', 'DISN', 'HAPV3', 'ITUB3', 'MGLU3', 'NOKA', 'PETR3', 'PRIO3', 'RDOR3', 'RENT3', 'SUZB3', 'TIMS3', 'TRVV', 'VALE3', 'XROX']",
-   "ts": "2026-12-22T02:53:02.454837+00:00"
+   "detail": "sin datos: ['ADGO', 'BA.C', 'BBDC3', 'DISN', 'MGLU3', 'NOKA', 'PETR3', 'VALE3', 'XROX']",
+   "ts": "2026-12-23T01:45:32.951654+00:00"
   },
   {
    "source": "binance",
    "what": "universo USDT",
    "ok": true,
-   "detail": "542 pares",
-   "ts": "2026-12-22T02:53:04.134539+00:00"
+   "detail": "538 pares",
+   "ts": "2026-12-23T01:45:34.839360+00:00"
   },
   {
    "source": "data912",
    "what": "arg_bonds",
    "ok": true,
-   "detail": "200 especies",
-   "ts": "2026-12-22T02:53:05.126633+00:00"
+   "detail": "203 especies",
+   "ts": "2026-12-23T01:45:36.193174+00:00"
   },
   {
    "source": "data912",
    "what": "arg_notes",
    "ok": true,
-   "detail": "24 especies",
-   "ts": "2026-12-22T02:53:05.167124+00:00"
+   "detail": "21 especies",
+   "ts": "2026-12-23T01:45:36.304022+00:00"
   },
   {
    "source": "data912",
    "what": "arg_corp",
    "ok": true,
-   "detail": "652 especies",
-   "ts": "2026-12-22T02:53:05.216400+00:00"
+   "detail": "655 especies",
+   "ts": "2026-12-23T01:45:36.406619+00:00"
   },
   {
    "source": "data912",
    "what": "arg_stocks",
    "ok": true,
    "detail": "97 especies",
-   "ts": "2026-12-22T02:53:05.468063+00:00"
+   "ts": "2026-12-23T01:45:36.498537+00:00"
   },
   {
    "source": "dolarapi",
    "what": "cotizaciones",
    "ok": true,
    "detail": "",
-   "ts": "2026-12-22T02:53:05.560776+00:00"
+   "ts": "2026-12-23T01:45:36.655601+00:00"
   }
  ]
 }
