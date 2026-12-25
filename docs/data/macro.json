@@ -21,38 +21,38 @@
   {
    "serie": "T10Y2Y",
    "nombre": "Pendiente curva 10a-2a (pp)",
-   "valor": 0.17,
-   "fecha": "2026-12-23",
-   "cambio_1m": -0.12,
-   "cambio_12m": -0.53,
-   "percentil_10a": 0.315476
+   "valor": 0.19,
+   "fecha": "2026-12-24",
+   "cambio_1m": -0.09,
+   "cambio_12m": -0.49,
+   "percentil_10a": 0.342063
   },
   {
    "serie": "T10Y3M",
    "nombre": "Pendiente curva 10a-3m (pp)",
-   "valor": 0.57,
-   "fecha": "2026-12-23",
-   "cambio_1m": 0.02,
-   "cambio_12m": 0.04,
-   "percentil_10a": 0.536111
+   "valor": 0.58,
+   "fecha": "2026-12-24",
+   "cambio_1m": 0.03,
+   "cambio_12m": 0.12,
+   "percentil_10a": 0.540873
   },
   {
    "serie": "BAMLH0A0HYM2",
    "nombre": "Spread high yield EE. UU. (pp)",
-   "valor": 3.58,
-   "fecha": "2026-12-22",
-   "cambio_1m": -0.18,
-   "cambio_12m": 0.7,
-   "percentil_10a": 0.935032
+   "valor": 3.55,
+   "fecha": "2026-12-23",
+   "cambio_1m": -0.08,
+   "cambio_12m": 0.72,
+   "percentil_10a": 0.926209
   },
   {
    "serie": "BAMLC0A0CM",
    "nombre": "Spread grado de inversión EE. UU. (pp)",
-   "valor": 0.97,
-   "fecha": "2026-12-22",
+   "valor": 0.96,
+   "fecha": "2026-12-23",
    "cambio_1m": -0.01,
    "cambio_12m": 0.17,
-   "percentil_10a": 0.866071
+   "percentil_10a": 0.84586
   },
   {
    "serie": "DFF",
@@ -67,8 +67,8 @@
    "serie": "T10YIE",
    "nombre": "Inflación implícita 10 años (%)",
    "valor": 2.17,
-   "fecha": "2026-12-23",
-   "cambio_1m": 0.04,
+   "fecha": "2026-12-24",
+   "cambio_1m": 0.05,
    "cambio_12m": -0.07,
    "percentil_10a": 0.450397
   },
@@ -84,11 +84,11 @@
   {
    "serie": "VIXCLS",
    "nombre": "VIX",
-   "valor": 17.35,
-   "fecha": "2026-12-22",
-   "cambio_1m": -18.54,
-   "cambio_12m": 3.27,
-   "percentil_10a": 0.515873
+   "valor": 15.68,
+   "fecha": "2026-12-23",
+   "cambio_1m": -10.94,
+   "cambio_12m": 1.68,
+   "percentil_10a": 0.362698
   },
   {
    "serie": "NFCI",
@@ -103,10 +103,10 @@
    "serie": "ICSA",
    "nombre": "Pedidos iniciales de desempleo",
    "valor": 181000.0,
-   "fecha": "2026-12-12",
+   "fecha": "2026-12-19",
    "cambio_1m": -21000.0,
-   "cambio_12m": -54000.0,
-   "percentil_10a": 0.001421
+   "cambio_12m": -43000.0,
+   "percentil_10a": 0.002131
   },
   {
    "serie": "UNRATE",
@@ -652,7 +652,7 @@
     0.22,
     0.14,
     0.17,
-    0.17
+    0.19
    ]
   },
   "T10Y3M": {
@@ -1178,7 +1178,7 @@
     0.67,
     0.51,
     0.56,
-    0.57
+    0.58
    ]
   },
   "BAMLH0A0HYM2": {
@@ -1498,7 +1498,7 @@
     3.55,
     3.8,
     3.65,
-    3.58
+    3.55
    ]
   },
   "VIXCLS": {
@@ -2024,7 +2024,7 @@
     21.67,
     23.25,
     17.39,
-    17.35
+    15.68
    ]
   },
   "DGS10": {
