@@ -6,10 +6,11 @@
   "tecnico": "ok",
   "universo": "error: unsupported operand type(s) for +: 'NoneType' and 'NoneType'",
   "macro": "ok",
-  "cartera": "ok"
+  "cartera": "ok",
+  "backtest": "ok"
  },
- "generado": "2026-12-26T01:46:22.308981+00:00",
- "corrida": "diaria",
+ "generado": "2026-12-26T17:41:49.910792+00:00",
+ "corrida": "semanal",
  "calidad_datos": {
   "antes_de_limpiar": {
    "BIL": {

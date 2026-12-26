@@ -10,9 +10,9 @@
   "sharpe": 0.666544,
   "sortino": 0.941333,
   "max_caida": -0.272798,
-  "calmar": 0.403294,
+  "calmar": 0.403295,
   "peor_periodo": -0.093044,
-  "mejor_periodo": 0.064467,
+  "mejor_periodo": 0.064466,
   "pct_periodos_positivos": 0.569231,
   "anios": 5.0,
   "caida_actual": -0.103315
@@ -21,7 +21,7 @@
   "cagr": 0.107464,
   "vol": 0.169313,
   "sharpe": 0.687983,
-  "sortino": 1.01094,
+  "sortino": 1.010939,
   "max_caida": -0.224795,
   "calmar": 0.478054,
   "peor_periodo": -0.090667,
@@ -36,8 +36,8 @@
   "cvar_historico": 0.060934,
   "var_normal": 0.040118,
   "var_cornish_fisher": 0.042382,
-  "asimetria": -0.545559,
-  "exceso_curtosis": 3.243902
+  "asimetria": -0.545556,
+  "exceso_curtosis": 3.243901
  },
  "contribucion_riesgo": {
   "SPY": 0.6646,
@@ -110,12 +110,12 @@
  "garch": {
   "SPY": {
    "vol_actual_anual": 0.188332,
-   "vol_pronostico_5d_anual": 0.175872,
+   "vol_pronostico_5d_anual": 0.175871,
    "vol_pronostico_21d_anual": 0.175745,
    "vol_pronostico_63d_anual": 0.175508,
    "persistencia": 0.981527,
    "vol_largo_plazo_anual": 0.174923,
-   "grados_libertad_t": 5.767918
+   "grados_libertad_t": 5.767946
   },
   "BTC": {
    "vol_actual_anual": 0.762377,
@@ -440,18 +440,18 @@
   ],
   "objetivo": [
    0.855,
-   0.0772,
+   0.0773,
    0.0,
    0.0,
-   0.0678,
+   0.0677,
    0.0
   ],
   "recomendado_tras_banda": [
    0.855,
-   0.0772,
+   0.0773,
    0.0,
    0.0,
-   0.0678,
+   0.0677,
    0.0
   ],
   "hrp_referencia": [
@@ -491,12 +491,12 @@
    0.1564,
    0.1182,
    0.0518,
-   0.1566,
+   0.1565,
    0.0076
   ],
   "muestra_efectiva_semanas": 313.5,
-  "retorno_esperado_anual": 0.133641,
-  "vol_esperada_anual": 0.191035,
+  "retorno_esperado_anual": 0.13363,
+  "vol_esperada_anual": 0.191033,
   "vol_maxima_permitida": 0.2,
   "probabilidades_regimen_proxima_semana": {
    "Crisis": 0.0096,
@@ -504,7 +504,7 @@
    "Normal": 0.0209,
    "Calma": 0.0233
   },
-  "costo_estimado_rebalanceo": 0.000772,
+  "costo_estimado_rebalanceo": 0.000773,
   "metodo": "Black-Litterman: prior = cartera actual; opiniones = retorno esperado por régimen con confianza según estadístico t; media-varianza con costos, topes y volatilidad máxima."
  }
 }
