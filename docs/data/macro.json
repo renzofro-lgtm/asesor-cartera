@@ -4,61 +4,61 @@
    "serie": "DGS10",
    "nombre": "Bono EE. UU. 10 años (%)",
    "valor": 5.04,
-   "fecha": "2026-12-24",
-   "cambio_1m": 0.13,
-   "cambio_12m": 0.89,
+   "fecha": "2026-12-28",
+   "cambio_1m": 0.1,
+   "cambio_12m": 0.9,
    "percentil_10a": 0.988492
   },
   {
    "serie": "DGS2",
    "nombre": "Bono EE. UU. 2 años (%)",
    "valor": 4.85,
-   "fecha": "2026-12-24",
-   "cambio_1m": 0.22,
-   "cambio_12m": 1.38,
+   "fecha": "2026-12-28",
+   "cambio_1m": 0.16,
+   "cambio_12m": 1.39,
    "percentil_10a": 0.95
   },
   {
    "serie": "T10Y2Y",
    "nombre": "Pendiente curva 10a-2a (pp)",
-   "valor": 0.19,
-   "fecha": "2026-12-28",
-   "cambio_1m": -0.06,
-   "cambio_12m": -0.49,
-   "percentil_10a": 0.34246
+   "valor": 0.22,
+   "fecha": "2026-12-29",
+   "cambio_1m": -0.03,
+   "cambio_12m": -0.45,
+   "percentil_10a": 0.374206
   },
   {
    "serie": "T10Y3M",
    "nombre": "Pendiente curva 10a-3m (pp)",
-   "valor": 0.54,
-   "fecha": "2026-12-28",
-   "cambio_1m": -0.05,
-   "cambio_12m": 0.04,
-   "percentil_10a": 0.512698
+   "valor": 0.6,
+   "fecha": "2026-12-29",
+   "cambio_1m": 0.01,
+   "cambio_12m": 0.16,
+   "percentil_10a": 0.550794
   },
   {
    "serie": "BAMLH0A0HYM2",
    "nombre": "Spread high yield EE. UU. (pp)",
-   "valor": 3.53,
-   "fecha": "2026-12-24",
-   "cambio_1m": -0.19,
-   "cambio_12m": 0.69,
-   "percentil_10a": 0.915816
+   "valor": 3.52,
+   "fecha": "2026-12-28",
+   "cambio_1m": -0.16,
+   "cambio_12m": 0.66,
+   "percentil_10a": 0.913265
   },
   {
    "serie": "BAMLC0A0CM",
    "nombre": "Spread grado de inversión EE. UU. (pp)",
    "valor": 0.96,
-   "fecha": "2026-12-24",
-   "cambio_1m": -0.02,
+   "fecha": "2026-12-28",
+   "cambio_1m": -0.01,
    "cambio_12m": 0.17,
-   "percentil_10a": 0.849298
+   "percentil_10a": 0.850575
   },
   {
    "serie": "DFF",
    "nombre": "Tasa Fed Funds efectiva (%)",
    "valor": 4.14,
-   "fecha": "2026-12-25",
+   "fecha": "2026-12-28",
    "cambio_1m": 0.26,
    "cambio_12m": 0.5,
    "percentil_10a": 0.6
@@ -66,11 +66,11 @@
   {
    "serie": "T10YIE",
    "nombre": "Inflación implícita 10 años (%)",
-   "valor": 2.17,
-   "fecha": "2026-12-28",
-   "cambio_1m": 0.02,
-   "cambio_12m": -0.06,
-   "percentil_10a": 0.450397
+   "valor": 2.18,
+   "fecha": "2026-12-29",
+   "cambio_1m": 0.03,
+   "cambio_12m": -0.04,
+   "percentil_10a": 0.457143
   },
   {
    "serie": "DTWEXBGS",
@@ -84,11 +84,11 @@
   {
    "serie": "VIXCLS",
    "nombre": "VIX",
-   "valor": 14.82,
-   "fecha": "2026-12-24",
-   "cambio_1m": -11.54,
-   "cambio_12m": 1.35,
-   "percentil_10a": 0.296032
+   "valor": 15.43,
+   "fecha": "2026-12-28",
+   "cambio_1m": -8.33,
+   "cambio_12m": 1.83,
+   "percentil_10a": 0.345238
   },
   {
    "serie": "NFCI",
@@ -652,7 +652,7 @@
     0.14,
     0.17,
     0.19,
-    0.19
+    0.22
    ]
   },
   "T10Y3M": {
@@ -1178,12 +1178,11 @@
     0.51,
     0.56,
     0.58,
-    0.54
+    0.6
    ]
   },
   "BAMLH0A0HYM2": {
    "fechas": [
-    "2023-12-29",
     "2024-01-05",
     "2024-01-12",
     "2024-01-19",
@@ -1339,10 +1338,10 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-25"
+    "2026-12-25",
+    "2027-01-01"
    ],
    "valores": [
-    3.34,
     3.68,
     3.56,
     3.54,
@@ -1498,12 +1497,12 @@
     3.55,
     3.8,
     3.65,
-    3.53
+    3.53,
+    3.52
    ]
   },
   "VIXCLS": {
    "fechas": [
-    "2022-01-07",
     "2022-01-14",
     "2022-01-21",
     "2022-01-28",
@@ -1762,10 +1761,10 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-25"
+    "2026-12-25",
+    "2027-01-01"
    ],
    "valores": [
-    18.76,
     19.19,
     28.85,
     27.66,
@@ -2024,12 +2023,12 @@
     21.67,
     23.25,
     17.39,
-    14.82
+    14.82,
+    15.43
    ]
   },
   "DGS10": {
    "fechas": [
-    "2022-01-07",
     "2022-01-14",
     "2022-01-21",
     "2022-01-28",
@@ -2288,10 +2287,10 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-25"
+    "2026-12-25",
+    "2027-01-01"
    ],
    "valores": [
-    1.76,
     1.78,
     1.75,
     1.78,
@@ -2550,6 +2549,7 @@
     5.01,
     4.88,
     4.98,
+    5.04,
     5.04
    ]
   },
