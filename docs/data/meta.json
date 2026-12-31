@@ -8,7 +8,7 @@
   "macro": "ok",
   "cartera": "ok"
  },
- "generado": "2026-12-30T02:15:27.449275+00:00",
+ "generado": "2026-12-31T01:56:57.027973+00:00",
  "corrida": "diaria",
  "calidad_datos": {
   "antes_de_limpiar": {
@@ -68,5 +68,5 @@
    }
   }
  },
- "ultimo_dato_mercado": "2026-12-28"
+ "ultimo_dato_mercado": "2026-12-29"
 }
